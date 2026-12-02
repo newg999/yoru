@@ -342,14 +342,52 @@ PanelWindow {
     // tienen): el de niri no se puede desvanecer, y al ponerse al final de
     // la animación el panel cambiaba de golpe de tono (parecía un parpadeo).
 
-    // Clic fuera = cerrar. Menos en la franja de la barra: ahí los clics
-    // pasan a la barra, así que pulsar otro botón con un panel abierto lo
-    // abre a la primera (antes el primer clic solo cerraba este)
+    // Clic fuera = cerrar, sin tragarse ese clic: la ventana solo recoge los
+    // del recuadro y los demás pasan a lo que haya debajo (una ventana, el
+    // escritorio, la barra). Que hubo un clic fuera lo cuenta el ratón leído
+    // de /dev/input (comun/Raton.qml): antes la ventana tapaba toda la
+    // pantalla y el primer clic fuera solo cerraba el panel.
+    // Sin poder leer todos los clics (sin permiso o con panel táctil), como
+    // antes: tapa todo menos la franja de la barra, donde los clics pasan a
+    // ella (pulsar otro botón con un panel abierto lo abre a la primera)
+    readonly property bool clicLibre: Raton.clics
     mask: Region {
-        item: entera
+        item: ventana.clicLibre ? caja : entera
         Region { item: franjaBarra; intersection: Intersection.Subtract }
     }
     Item { id: entera; anchors.fill: parent }
+
+    // Un clic que empieza fuera del recuadro y no cambia nada de los paneles
+    // (Paneles.tocado: pulsar en la barra otro botón, la misma isla, otra
+    // página...) lo cierra. Se espera un momento: el clic llega a la vez por
+    // los dos caminos y no se sabe cuál antes
+    property bool pulsadoDentro: false
+    property real pulsadoEn: 0
+    property real dentroEn: 0      // último clic que recibió el recuadro
+    property real soltadoEn: 0
+    Connections {
+        target: Raton
+        enabled: ventana.clicLibre && ventana.abierto
+        function onPulsa() {
+            ventana.pulsadoEn = Date.now();
+            ventana.pulsadoDentro = encima.hovered;
+        }
+        function onSuelta() {
+            ventana.soltadoEn = Date.now();
+            clicFuera.restart();
+        }
+    }
+    Timer {
+        id: clicFuera
+        interval: 150
+        onTriggered: {
+            if (!ventana.abierto || !ventana.clicLibre || ventana.pulsadoDentro
+                    || ventana.dentroEn > ventana.pulsadoEn - 250
+                    || Paneles.tocado > ventana.soltadoEn - 250)
+                return;
+            Paneles.cerrar();
+        }
+    }
     Item {
         id: franjaBarra
         width: ventana.vertical ? Tema.margenBarra + Tema.anchoBarra : parent.width
@@ -570,6 +608,17 @@ PanelWindow {
             // Los clics dentro del recuadro no lo cierran
             MouseArea {
                 anchors.fill: parent
+            }
+            // Si el ratón está encima y cuándo se pulsó dentro (por encima de
+            // todo, solo mira: el clic sigue a lo que haya debajo)
+            HoverHandler { id: encima }
+            Item {
+                anchors.fill: parent
+                z: 100
+                PointHandler {
+                    acceptedButtons: Qt.AllButtons
+                    onActiveChanged: if (active) ventana.dentroEn = Date.now()
+                }
             }
 
             FocusScope {

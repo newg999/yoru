@@ -21,6 +21,12 @@ Singleton {
     // mismo ancho ({x, ancho} en la pantalla; null = según «origen»)
     property var ancla: null
 
+    // Cuándo cambió algo por última vez (ms): abrir, cerrar, de sección o de
+    // página. Un clic que cambia el panel (en la barra) no es «un clic fuera»
+    property real tocado: 0
+    // (abrirPagina y alternar lo marcan al empezar; esto, lo demás: cerrar...)
+    onAbiertoChanged: tocado = Date.now()
+
     // Islas en píldoras: el panel sale de la isla que lo abre, fundido con
     // ella (Panel.qml). BarraIslas apunta aquí sus islas, por pantalla
     property var islas: ({})
@@ -77,6 +83,7 @@ Singleton {
     // de Sistema a las actualizaciones); solo entonces «atrás» (Esc, ‹)
     // vuelve a la de antes
     function abrirPagina(enPantalla, pagina, lado, bajoIsla, desdeDentro) {
+        tocado = Date.now();
         // (la isla de la que cuelga ahora, antes de cambiar «origen»)
         const antes = abierto !== "" ? islaDe(pantalla, abierto, seccion) : null;
         if (cambio.running) {
@@ -181,6 +188,7 @@ Singleton {
 
     // Abre el panel (o lo cierra si ya estaba abierto en esa misma sección)
     function alternar(nombre, enPantalla, enSeccion) {
+        tocado = Date.now();
         if (nombre === "ajustes") {
             alternarAjustes(enSeccion);
             return;

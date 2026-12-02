@@ -12,6 +12,11 @@
 #  comun/Raton.qml lo suma a la última posición conocida (y la corrige cada
 #  vez que el ratón pasa por la isla o el escritorio).
 #
+#  También avisa de los clics, al momento («pulsa» / «suelta»), para que un
+#  panel abierto se cierre al pulsar fuera sin tragarse ese clic, y de qué
+#  puede leer («estado RATONES TÁCTIL»: cuántos ratones lee y si hay un
+#  panel táctil, cuyos toques no ve). Ver paneles/Panel.qml.
+#
 #  Imita la aceleración de niri (libinput) con lo que diga niri/raton.kdl o
 #  config.kdl: con «flat» es exacto; con «adaptive», aproximado.
 #
@@ -27,7 +32,8 @@ import sys
 import time
 
 EVENTO = struct.Struct("llHHi")      # timeval, tipo, código, valor
-EV_SYN, EV_REL = 0, 2
+EV_SYN, EV_KEY, EV_REL = 0, 1, 2
+BOTONES = (0x110, 0x111, 0x112)      # izquierdo, derecho, central
 REL_X, REL_Y = 0, 1
 CADA = 1 / 60                         # cada cuánto escribe
 NIRI = os.path.expanduser("~/.config/niri")
@@ -75,24 +81,27 @@ def factor(perfil, s, rapidez):
 # --------------------------------------------------------------- Ratones
 def ratones():
     """Los /dev/input/eventN que son ratones (se mueven en X e Y) y no
-    teclados"""
+    teclados, y si hay algún panel táctil (va por coordenadas, no por
+    movimiento: sus toques no se leen aquí)"""
     try:
         bloques = open("/proc/bus/input/devices").read().split("\n\n")
     except OSError:
-        return set()
+        return set(), False
     hay = set()
+    tactil = False
     for b in bloques:
         h = re.search(r"^H: Handlers=(.*)$", b, re.M)
         rel = re.search(r"^B: REL=([0-9a-f ]+)$", b, re.M)
-        if not h or not rel:
+        if not h:
             continue
         manejadores = h.group(1).split()
         if "kbd" in manejadores or not any(m.startswith("mouse") for m in manejadores):
             continue
-        if int(rel.group(1).split()[-1], 16) & 3 != 3:
+        if not rel or int(rel.group(1).split()[-1], 16) & 3 != 3:
+            tactil = tactil or re.search(r"^B: ABS=", b, re.M) is not None
             continue
         hay.update("/dev/input/" + m for m in manejadores if m.startswith("event"))
-    return hay
+    return hay, tactil
 
 
 def main():
@@ -104,21 +113,29 @@ def main():
     fx = fy = 0                         # el paquete en curso (hasta SYN)
     recientes = []                      # (t, distancia) para la rapidez
     escrito = time.monotonic()
+    estado = None
+    pulsados = set()                    # botones apretados ahora (de todos)
 
     while True:
         ahora = time.monotonic()
         # Ratones que se enchufan o se van, y los ajustes de niri
         if ahora - revisado > 2:
             revisado = ahora
-            hay = ratones()
+            hay, tactil = ratones()
             for r in list(abiertos):
                 if r not in hay:
-                    os.close(abiertos.pop(r))
+                    fd = abiertos.pop(r)
+                    pulsados = {p for p in pulsados if p[0] != fd}
+                    os.close(fd)
             for r in hay - abiertos.keys():
                 try:
                     abiertos[r] = os.open(r, os.O_RDONLY | os.O_NONBLOCK)
                 except OSError:
                     pass
+            nuevo = f"estado {len(abiertos)} {int(tactil)}"
+            if nuevo != estado:
+                estado = nuevo
+                print(estado, flush=True)
             nuevas = []
             for n in ("config.kdl", "raton.kdl"):
                 try:
@@ -137,7 +154,13 @@ def main():
                 continue
             for i in range(0, len(datos) - EVENTO.size + 1, EVENTO.size):
                 seg, us, tipo, cod, val = EVENTO.unpack_from(datos, i)
-                if tipo == EV_REL and cod == REL_X:
+                if tipo == EV_KEY and cod in BOTONES and val in (0, 1):
+                    # Solo el primero que se aprieta y el último que se suelta
+                    antes = bool(pulsados)
+                    (pulsados.add if val else pulsados.discard)((fd, cod))
+                    if bool(pulsados) != antes:
+                        print("pulsa" if pulsados else "suelta", flush=True)
+                elif tipo == EV_REL and cod == REL_X:
                     fx += val
                 elif tipo == EV_REL and cod == REL_Y:
                     fy += val

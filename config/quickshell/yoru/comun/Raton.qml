@@ -22,6 +22,14 @@ Singleton {
 
     property var pos: null          // {x, y} o null (aún no se sabe)
 
+    // Clics de cualquier sitio (también sobre las ventanas). «clics» dice si
+    // se ven todos: hay ratón que leer y ningún panel táctil (sus toques no
+    // pasan por aquí). Los paneles lo usan para cerrarse al pulsar fuera sin
+    // tragarse ese clic (paneles/Panel.qml)
+    signal pulsa()
+    signal suelta()
+    property bool clics: false
+
     function apuntar(pantalla, x, y) {
         pos = {x: pantalla.x + x, y: pantalla.y + y};
     }
@@ -53,11 +61,21 @@ Singleton {
         stdout: SplitParser {
             onRead: linea => {
                 const d = linea.split(" ");
-                raton.mover(Number(d[0]) || 0, Number(d[1]) || 0);
+                if (d[0] === "pulsa")
+                    raton.pulsa();
+                else if (d[0] === "suelta")
+                    raton.suelta();
+                else if (d[0] === "estado")
+                    raton.clics = Number(d[1]) > 0 && d[2] === "0";
+                else
+                    raton.mover(Number(d[0]) || 0, Number(d[1]) || 0);
             }
         }
-        // Si se cae, vuelve a empezar
-        onExited: reintentar.start()
+        // Si se cae, vuelve a empezar (y mientras, los paneles como antes)
+        onExited: {
+            raton.clics = false;
+            reintentar.start();
+        }
     }
     Timer {
         id: reintentar
