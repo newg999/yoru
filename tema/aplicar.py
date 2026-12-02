@@ -238,16 +238,169 @@ def aplicar_kde(p):
             actual.setdefault(nombre, {}).update(claves)
     for nombre, claves in leer_ini(KDEGLOBALS_BASE.read_text()).items():
         actual.setdefault(nombre, {}).update(claves)
+    actual["[General]"].update(fuentes_kde())
+    # El estilo de los controles: Kvantum (con el tema Yoru) si está; si no, Breeze
+    hay_kvantum = Path("/usr/lib64/qt6/plugins/styles/libkvantum.so").exists() and KVANTUM_BASE.exists()
+    actual.setdefault("[KDE]", {})["widgetStyle"] = "kvantum" if hay_kvantum else "Breeze"
     # Plasma compara esta huella con la del esquema: si no coincide, cree que
     # el esquema ha cambiado y vuelve a aplicar el suyo
     actual["[General]"]["ColorSchemeHash"] = hashlib.sha1(texto_esquema.encode()).hexdigest()
     temporal = destino.with_suffix(".tmp")
     temporal.write_text(escribir_ini(actual))
     temporal.replace(destino)
-    # Las apps de KDE abiertas cambian de colores al momento (0 = la paleta)
-    subprocess.run(["dbus-send", "--session", "--type=signal", "/KGlobalSettings",
-                    "org.kde.KGlobalSettings.notifyChange", "int32:0", "int32:0"],
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    mezclar_base(REPO / "config" / "dolphinrc", CONFIG / "dolphinrc")
+    aplicar_kvantum(p)
+    # Las apps de KDE abiertas cambian al momento (0 = la paleta, 1 = la letra)
+    for cambio in ("0", "1"):
+        subprocess.run(["dbus-send", "--session", "--type=signal", "/KGlobalSettings",
+                        "org.kde.KGlobalSettings.notifyChange", f"int32:{cambio}", "int32:0"],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+# ---------------------------------------------------------------- Kvantum
+# El estilo de las apps Qt (botones, campos, pestañas...): un tema de Kvantum
+# hecho a partir de KvSimplicityDark (plano y redondeado, en grises) con los
+# colores del tema. Dos: «Yoru», opaco, para todas, y «YoruCristal»,
+# translúcido, solo para las que niri desenfoca por detrás (config/niri/
+# rules.kdl). Sin Kvantum instalado no se hace nada (Breeze, como siempre)
+KVANTUM_BASE = Path("/usr/share/Kvantum/KvSimplicityDark")
+KVANTUM = CONFIG / "Kvantum"
+# Las apps con el tema translúcido (el nombre de su ejecutable)
+KVANTUM_CRISTAL = ["dolphin"]
+CRISTAL_OPACIDAD = 22          # lo que se transparenta el fondo (%)
+
+
+def svg_kvantum(svg, p):
+    """Los colores del SVG de KvSimplicityDark, a los del tema: los grises
+    van del velo (negro) al fondo (su gris de ventana, #3e3e3e) y de ahí al
+    texto (blanco); los azules, al acento"""
+    import re
+
+    def cambiar(m):
+        c = m.group(0).lower()
+        r, g, b = (int(c[i:i + 2], 16) for i in (1, 3, 5))
+        if max(r, g, b) - min(r, g, b) < 12:          # gris
+            gris = (r + g + b) / 3
+            if gris <= 0x3e:
+                return mezcla(p["velo"], p["fondo"], gris / 0x3e)
+            return mezcla(p["fondo"], p["texto"], (gris - 0x3e) / (255 - 0x3e))
+        # Color: el acento, más o menos oscuro según lo era el azul
+        return mezcla(p["velo"], p["acento"], min(1, luminancia(c) / 0.45))
+    return re.sub(r"#[0-9a-fA-F]{6}\b", cambiar, svg)
+
+
+def kvconfig_kvantum(texto, p, cristal):
+    import re
+    colores = {
+        "window.color": p["fondo"],
+        "base.color": p["velo"],
+        # (en el translúcido, un velo casi invisible: opaco taparía el cristal)
+        "alt.base.color": alfa(p["texto"], 0.03) if cristal else mezcla(p["velo"], p["fondo"], 0.5),
+        "button.color": p["fondo2"],
+        "light.color": mezcla(p["fondo2"], p["texto"], 0.25),
+        "mid.light.color": mezcla(p["fondo2"], p["texto"], 0.15),
+        "dark.color": p["velo"],
+        "mid.color": mezcla(p["fondo"], p["fondo2"], 0.5),
+        "highlight.color": p["acento"],
+        "inactive.highlight.color": p["gris2"],
+        "tooltip.base.color": p["fondo2"],
+        "text.color": p["texto"],
+        "window.text.color": p["texto"],
+        "button.text.color": p["texto"],
+        "disabled.text.color": p["gris"],
+        "tooltip.text.color": p["texto"],
+        "highlight.text.color": p["fondo"] if luminancia(p["acento"]) > 0.5 else p["texto"],
+        "link.color": p["acento"],
+        "link.visited.color": mezcla(p["acento"], p["gris"], 0.5),
+    }
+    generales = {
+        "comment": "Yoru: KvSimplicityDark con los colores del tema (tema/aplicar.py)",
+        "translucent_windows": "true" if cristal else "false",
+        "reduce_window_opacity": str(CRISTAL_OPACIDAD if cristal else 0),
+        "blurring": "false",            # (solo en KWin: aquí desenfoca niri)
+        "popup_blurring": "false",
+        "menu_shadow_depth": "0",
+        "tooltip_shadow_depth": "0",
+        "no_window_pattern": "true",    # sin la textura de cristal rugoso
+    }
+    trucos = {"transparent_dolphin_view": "true" if cristal else "false"}
+    propias = {"[GeneralColors]": colores, "[%General]": generales, "[Hacks]": trucos}
+    seccion, salida, puestas = "", [], set()
+
+    def cerrar():
+        # Las de Yoru que esa sección no traía, al final de ella
+        for clave, valor in propias.get(seccion, {}).items():
+            if (seccion, clave) not in puestas:
+                salida.append(f"{clave}={valor}")
+
+    for linea in texto.splitlines():
+        if linea.startswith("["):
+            cerrar()
+            seccion = linea
+        elif "=" in linea:
+            clave, valor = linea.split("=", 1)
+            if clave in propias.get(seccion, {}):
+                linea = f"{clave}={propias[seccion][clave]}"
+                puestas.add((seccion, clave))
+            elif re.fullmatch(r"text\.[a-z.]*color", clave):
+                # Los textos de cada pieza: blanco → texto, azul → acento
+                linea = f"{clave}={p['acento'] if valor.lower() == '#9bccff' else p['texto']}"
+        salida.append(linea)
+    cerrar()
+    return "\n".join(salida) + "\n"
+
+
+def aplicar_kvantum(p):
+    if not KVANTUM_BASE.exists():
+        return
+    svg = svg_kvantum((KVANTUM_BASE / "KvSimplicityDark.svg").read_text(), p)
+    kvconfig = (KVANTUM_BASE / "KvSimplicityDark.kvconfig").read_text()
+    for nombre, cristal in (("Yoru", False), ("YoruCristal", True)):
+        carpeta = KVANTUM / nombre
+        carpeta.mkdir(parents=True, exist_ok=True)
+        (carpeta / f"{nombre}.svg").write_text(svg)
+        (carpeta / f"{nombre}.kvconfig").write_text(kvconfig_kvantum(kvconfig, p, cristal))
+    # El tema de cada app (lo demás de ese archivo, lo de Kvantum Manager, se queda)
+    elegido = KVANTUM / "kvantum.kvconfig"
+    actual = leer_ini(elegido.read_text()) if elegido.exists() else {}
+    actual.setdefault("[General]", {})["theme"] = "Yoru"
+    actual.setdefault("[Applications]", {})["YoruCristal"] = ", ".join(KVANTUM_CRISTAL)
+    elegido.write_text(escribir_ini(actual))
+
+
+def fuentes_kde():
+    """La letra de Yoru (Ajustes › Aspecto: ~/.local/state/yoru/ajustes.json)
+    para las apps Qt, en puntos: la barra la mide en px (13 px ≈ 10 pt)"""
+    fuente, px = "Noto Sans", 13
+    try:
+        ajustes = json.loads((ESTADO.parent / "ajustes.json").read_text())
+        fuente = ajustes.get("fuente") or fuente
+        px = int(ajustes.get("letra") or px)
+    except (OSError, ValueError):
+        pass
+    pt = max(8, round(px * 0.75))
+    qt = lambda nombre, tam: f"{nombre},{tam},-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+    return {
+        "font": qt(fuente, pt),
+        "menuFont": qt(fuente, pt),
+        "toolBarFont": qt(fuente, pt),
+        "smallestReadableFont": qt(fuente, max(7, pt - 2)),
+        "fixed": qt("JetBrainsMono Nerd Font", pt),
+    }
+
+
+def mezclar_base(base, destino):
+    """Pone en «destino» (la config de una app de KDE) las claves de «base»
+    (la del repo), sin tocar lo demás: la app sigue guardando ahí lo suyo
+    (tamaño de ventana, últimas carpetas...) y git no se entera"""
+    if not base.exists():
+        return
+    actual = leer_ini(destino.read_text()) if destino.exists() else {}
+    for nombre, claves in leer_ini(base.read_text()).items():
+        actual.setdefault(nombre, {}).update(claves)
+    temporal = destino.with_suffix(".tmp")
+    temporal.write_text(escribir_ini(actual))
+    temporal.replace(destino)
 
 
 def ansi(color):

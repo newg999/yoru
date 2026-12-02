@@ -1,0 +1,37 @@
+# ============================================================================
+#  dolphinrc — Lo que Yoru pone en ~/.config/dolphinrc (Dolphin, Mod+E)
+# ----------------------------------------------------------------------------
+#  No es un enlace: Dolphin guarda ahí lo suyo (tamaño de la ventana,
+#  paneles...). «yoru kdeglobals» (tema/aplicar.py, al arrancar la barra)
+#  pone estas claves encima y deja lo demás. Los colores y la letra no van
+#  aquí: los coge de ~/.config/kdeglobals, como todas las apps Qt.
+#
+#  Sobrio, como las islas: sin barra de menús (el menú está en el botón ☰
+#  de la barra de herramientas), sin deslizador de zoom ni espacio libre
+#  abajo, y cada carpeta en su ventana (como abre niri todo lo demás).
+# ============================================================================
+
+[General]
+# La ruta como botones (Inicio › Descargas), no como texto
+EditableUrl=false
+ShowFullPath=false
+# Al abrir, la carpeta que se pide (o la personal), no las pestañas de antes
+RememberOpenedTabs=false
+OpenExternallyCalledFolderInNewTab=false
+ConfirmClosingMultipleTabs=false
+# Abajo, solo el texto: ni zoom ni barra de espacio libre
+ShowZoomSlider=false
+ShowSpaceInfo=false
+# Sin el «+» que sale encima de cada icono al pasar el ratón
+ShowSelectionToggle=false
+# Los .zip y demás se abren como carpetas
+BrowseThroughArchives=true
+
+[MainWindow]
+MenuBar=Disabled
+ToolBarsMovable=Disabled
+
+[PreviewSettings]
+# Miniaturas de imágenes, vídeos, PDF, SVG... (las de vídeo y PDF piden
+# ffmpegthumbs y kdegraphics-thumbnailers, ver packages.txt)
+Plugins=appimagethumbnail,audiothumbnail,comicbookthumbnail,cursorthumbnail,directorythumbnail,djvuthumbnail,ebookthumbnail,exrthumbnail,ffmpegthumbs,imagethumbnail,jpegthumbnail,opendocumentthumbnail,svgthumbnail,windowsexethumbnail,windowsimagethumbnail,gsthumbnail,mobithumbnail,rawthumbnail

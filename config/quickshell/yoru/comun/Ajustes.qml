@@ -112,6 +112,17 @@ Singleton {
             "~/.config/niri/scripts/inactividad.sh"])
     }
 
+    // La letra de Yoru también en las apps Qt (Dolphin, Okular...): «yoru
+    // kdeglobals» la pasa a ~/.config/kdeglobals (tema/aplicar.py) un momento
+    // después de cambiarla (ya guardada y sin lanzarlo a cada paso del deslizador)
+    onFuenteChanged: letraQt.restart()
+    onLetraChanged: letraQt.restart()
+    Timer {
+        id: letraQt
+        interval: 800
+        onTriggered: Quickshell.execDetached([Quickshell.env("HOME") + "/.local/bin/yoru", "kdeglobals"])
+    }
+
     // ------------------------------- Esquinas y huecos de las ventanas
     // Los dibuja niri: se le escribe este archivo, que config/niri/config.kdl
     // incluye después de rules.kdl (gana lo último). Con la barra

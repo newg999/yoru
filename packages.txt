@@ -85,6 +85,10 @@ kitty                     # terminal
 brave-browser             # navegador (install.sh añade antes su repositorio)
 nautilus                  # gestor de archivos (Mod+E)
 file-roller               # comprimir/descomprimir (integrado en Nautilus)
+dolphin                   # gestor de archivos de KDE: coge los colores y la letra de Yoru (config/dolphinrc)
+ffmpegthumbs              # miniaturas de los vídeos en Dolphin
+kdegraphics-thumbnailers  # miniaturas de PDF, RAW y demás en Dolphin
+kvantum                   # estilo de las apps Qt con los colores de Yoru (tema/aplicar.py); Dolphin, translúcido
 swayimg                   # visor de imágenes (config/swayimg, con los colores de Yoru)
 mpv                       # vídeo, con la interfaz uosc (config/mpv; la baja install.sh)
 okular                    # visor de PDF (colores oscuros: config/kdeglobals)

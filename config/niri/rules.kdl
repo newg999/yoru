@@ -58,10 +58,12 @@ window-rule {
     opacity 1.0
 }
 
-// Terminal y Ajustes de Yoru: transparentes y con el fondo desenfocado
+// Terminal, Ajustes de Yoru y Dolphin (su tema de Kvantum, YoruCristal, es
+// translúcido: tema/aplicar.py): transparentes y con el fondo desenfocado
 window-rule {
     match app-id="^kitty$"
     match title="^Ajustes de Yoru$"
+    match app-id="^org\\.kde\\.dolphin$"
     background-effect {
         blur true
     }

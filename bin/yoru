@@ -291,6 +291,7 @@ _temas_iconos() {
 }
 cmd_iconos() {
     local tema="${1:-}" actual
+    _iconos_yoru
     actual="$(awk -F= '/^\[Icons\]/ {e = 1; next} /^\[/ {e = 0} e && $1 == "Theme" {print $2; exit}' "$REPO/config/kdeglobals")"
     if [[ -z "$tema" ]]; then
         echo "  Temas de iconos (● el de ahora). Cambiar: yoru iconos <tema>"
@@ -482,7 +483,18 @@ PY
 # cambies en Plasma) se queda. La barra lo hace al arrancar en niri
 # (yoru-shell.service) y «yoru tema» al cambiar de colores
 cmd_kdeglobals() {
+    _iconos_yoru
     python3 "$REPO/tema/aplicar.py" --kde
+}
+
+# El tema de iconos «Yoru» (Papirus-Dark con las carpetas grises, ver
+# tema/iconos.py): se rehace si falta o si Papirus se ha actualizado
+_iconos_yoru() {
+    local yoru="$HOME/.local/share/icons/Yoru/index.theme"
+    local papirus=/usr/share/icons/Papirus-Dark/index.theme
+    [[ -f "$papirus" ]] || return 0
+    [[ -f "$yoru" && "$yoru" -nt "$papirus" ]] && return 0
+    python3 "$REPO/tema/iconos.py" >/dev/null
 }
 
 # ---------------------------------------------------------------------- Main
