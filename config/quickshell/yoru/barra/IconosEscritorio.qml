@@ -356,11 +356,21 @@ PanelWindow {
             }
             capa.elegidos = s;
         }
+        // Que no se quede dibujado si la suelta no llega aquí (el arrastre
+        // se fue a otra pantalla, Qt cancela el agarre...)
         onReleased: recuadro = false
+        onCanceled: recuadro = false
+        onPressedChanged: if (!pressed) recuadro = false
+    }
+    // Y por si ni eso: la suelta leída de /dev/input (comun/Raton.qml)
+    Connections {
+        target: Raton
+        enabled: vacio.recuadro
+        function onSuelta() { vacio.recuadro = false; }
     }
     Rectangle {
         id: caja
-        visible: vacio.recuadro
+        visible: vacio.recuadro && vacio.pressed
         color: Tema.conAlfa(Tema.blanco, 0.12)
         border.width: 1
         border.color: Tema.conAlfa(Tema.blanco, 0.6)
