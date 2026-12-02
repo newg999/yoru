@@ -218,17 +218,18 @@ PanelWindow {
                     }
                 }
                 Ficha {
-                    icono: "󰒮"; tamIcono: 11
+                    // Del tamaño de las demás fichas (antes 11-12 px: se veían diminutos)
+                    icono: "󰒮"
                     apagada: !musica.reproductor
                     onClic: Reproductor.anterior(musica.reproductor)
                 }
                 Ficha {
-                    icono: musica.reproductor?.isPlaying ? "󰏤" : "󰐊"; tamIcono: 12
+                    icono: musica.reproductor?.isPlaying ? "󰏤" : "󰐊"; tamIcono: Tema.letra + 4
                     apagada: !musica.reproductor
                     onClic: musica.reproductor?.togglePlaying()
                 }
                 Ficha {
-                    icono: "󰒭"; tamIcono: 11
+                    icono: "󰒭"
                     apagada: !musica.reproductor
                     onClic: Reproductor.siguiente(musica.reproductor)
                 }
