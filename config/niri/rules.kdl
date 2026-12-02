@@ -192,8 +192,18 @@ window-rule {
     // Juegos nativos de Linux con su propio app-id (niri msg windows)
     match app-id="^cs2$"
     match app-id=r#"\.exe$"#
+    // KytyPS5 (emulador de PS5): la ventana del juego
+    match app-id="^kyty_emulator$"
     opacity 1.0
     variable-refresh-rate true
+}
+
+// KytyPS5: la ventana del juego, maximizada hasta los bordes (como las
+// máquinas de VirtualBox) para que no se reajuste la resolución.
+// F11 / Mod+Shift+F para pantalla completa; Mod+M quita el maximizado
+window-rule {
+    match app-id="^kyty_emulator$"
+    open-maximized-to-edges true
 }
 
 // --- Privacidad --------------------------------------------------------------
