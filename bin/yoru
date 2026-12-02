@@ -282,7 +282,11 @@ _temas_iconos() {
     # Los que tienen iconos (los de cursores solo traen «cursors»), sin repetir
     local d
     for d in "$HOME/.local/share/icons"/*/ "$HOME/.icons"/*/ /usr/share/icons/*/; do
-        [[ -f "$d/index.theme" ]] && grep -q '^Directories=' "$d/index.theme" && basename "$d"
+        # (con «if»: un «&&» que falla en la última carpeta haría fallar el
+        # bucle entero, y con pipefail, «yoru iconos <tema>» no encontraba ninguno)
+        if [[ -f "$d/index.theme" ]] && grep -q '^Directories=' "$d/index.theme"; then
+            basename "$d"
+        fi
     done | grep -vxE 'hicolor|locolor|default' | sort -u
 }
 cmd_iconos() {
