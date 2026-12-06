@@ -805,6 +805,19 @@ ajustes_juegos() {
     sudo sysctl -q -p /etc/sysctl.d/99-yoru-juegos.conf >/dev/null 2>&1 || true
     ok "Kernel ajustado para jugar (split locks)"
 
+    # NTSync: Proton sincroniza los hilos del juego en el kernel (/dev/ntsync)
+    # en vez de imitarlo. Fedora trae el módulo pero no lo carga solo: se
+    # carga ahora y en cada arranque (system/modules-load/yoru-ntsync.conf)
+    if modinfo ntsync >/dev/null 2>&1; then
+        sudo install -D -m 644 "$REPO/system/modules-load/yoru-ntsync.conf" /etc/modules-load.d/yoru-ntsync.conf
+        sudo modprobe ntsync 2>/dev/null || true
+        if [[ -r /dev/ntsync && -w /dev/ntsync ]]; then
+            ok "NTSync activado (Proton, más fluido)"
+        else
+            aviso "NTSync se cargará al reiniciar"
+        fi
+    fi
+
     # El firewall: la zona public de una Fedora mínima solo deja entrar ssh,
     # y así las partidas P2P (Call of Duty...) no conectan. Se abren los
     # puertos de los juegos (system/firewalld/yoru-juegos.xml) y las
