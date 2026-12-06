@@ -1010,6 +1010,11 @@ apps_predeterminadas() {
         application/vnd.ms-excel.sheet.macroEnabled.12 \
         application/vnd.ms-excel.sheet.binary.macroEnabled.12 \
         application/vnd.oasis.opendocument.spreadsheet text/csv text/tab-separated-values
+    # Carpetas → Dolphin (con el aspecto de Yoru: config/dolphinrc). Mod+E,
+    # «Mostrar en la carpeta» y lo demás siguen a este (archivos.sh)
+    [[ -f /usr/share/applications/org.kde.dolphin.desktop ]] \
+        && xdg-mime default org.kde.dolphin.desktop inode/directory 2>/dev/null \
+        && ok "Carpetas → Dolphin"
     # Imágenes → swayimg y vídeos → mpv (con uosc), los dos con los colores
     # de Yoru y en una sola ventana: a través de «yoru abrir»
     # (system/applications/yoru-imagenes.desktop y yoru-videos.desktop)
