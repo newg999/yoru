@@ -290,12 +290,6 @@ PanelWindow {
         ].filter(o => !o.oculta);
     }
 
-    // Por dónde va el ratón (la luna de la isla lo mira). La capa respeta
-    // la barra: se le suma lo de arriba para tener la posición en pantalla
-    function apuntar(x, y) {
-        Raton.apuntar(capa.modelData, x, y + (capa.modelData.height - capa.height));
-    }
-
     // ------------------------------------------------------- Teclado
     Item {
         id: teclas
@@ -337,7 +331,6 @@ PanelWindow {
             desde = Qt.point(e.x, e.y);
         }
         onPositionChanged: e => {
-            capa.apuntar(e.x, e.y);
             if (!pressed || !(pressedButtons & Qt.LeftButton))
                 return;
             recuadro = true;
@@ -616,7 +609,6 @@ PanelWindow {
                 }
                 onPositionChanged: e => {
                     const p = mapToItem(capa.contentItem, e.x, e.y);
-                    capa.apuntar(p.x, p.y);
                     if (!pressed || !(pressedButtons & Qt.LeftButton) || !icono.sel)
                         return;
                     const d = Qt.point(p.x - desde.x, p.y - desde.y);

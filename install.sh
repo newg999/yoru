@@ -682,23 +682,23 @@ configurar_sistema() {
     hyprfm_ventanas
     ajustes_juegos
     apps_predeterminadas
-    raton_luna
+    raton_clics
 
     pantalla_login
     pantalla_arranque
     menu_grub
 }
 
-# Hotaru (la luna de la barra) sigue el cursor también por encima de las
-# ventanas: puede leer los ratones (solo los ratones, no los teclados)
-raton_luna() {
+# Los paneles se cierran al pulsar fuera sin tragarse ese clic: hay que poder
+# leer los clics del ratón (solo los ratones, no los teclados)
+raton_clics() {
     if sudo install -D -m 644 "$REPO/system/udev/70-yoru-raton.rules" \
             /etc/udev/rules.d/70-yoru-raton.rules; then
         sudo udevadm control --reload >/dev/null 2>&1 || true
         sudo udevadm trigger --subsystem-match=input --action=change >/dev/null 2>&1 || true
-        ok "La luna de la barra sigue al ratón"
+        ok "Los paneles ven los clics de fuera"
     else
-        aviso "No se pudo instalar la regla del ratón: la luna solo lo verá sobre la barra y el escritorio"
+        aviso "No se pudo instalar la regla del ratón: los paneles tapan la pantalla para cerrarse al pulsar fuera"
     fi
 }
 

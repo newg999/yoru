@@ -1,7 +1,7 @@
 # ============================================================================
 #  70-yoru-raton.rules — deja leer los RATONES (no los teclados) a quien está
-#  sentado delante del equipo (uaccess), para que Hotaru, la luna de la
-#  barra, siga el cursor también por encima de las ventanas
+#  sentado delante del equipo (uaccess), para que los paneles vean los
+#  clics de fuera y se cierren sin tragárselos
 #  (config/quickshell/yoru/scripts/cursor.py)
 #
 #  Solo los que se mueven como un ratón y no tienen teclas: así ningún

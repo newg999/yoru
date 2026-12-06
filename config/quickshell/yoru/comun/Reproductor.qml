@@ -240,7 +240,7 @@ Singleton {
         }
     }
 
-    // ¿Es música? (la luna solo se mece con música, no con cualquier vídeo)
+    // ¿Es música? (la isla de la canción y sus filtros, no cualquier vídeo)
     //  · reproductores de música (Spotify, Elisa...): sí
     //  · mpv, VLC...: según la extensión del archivo
     //  · navegadores (YouTube...): solo si el título o el canal lo parecen

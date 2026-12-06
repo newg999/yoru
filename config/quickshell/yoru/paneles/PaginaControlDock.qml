@@ -33,7 +33,7 @@ Item {
     required property var pantalla
     property bool activa: false
     // Dentro de la isla (barra/BarraIsla.qml, su página Menú): sin la
-    // cabecera (la isla ya lleva la luna, la hora y esos dos iconos). La
+    // cabecera (la isla ya lleva la hora y esos dos iconos). La
     // música va en la página de la izquierda (TarjetaMusica.qml)
     property bool conCabecera: true
     // En la isla, las listas (redes, Bluetooth, salidas de audio) se

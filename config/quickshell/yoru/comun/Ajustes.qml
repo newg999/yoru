@@ -72,7 +72,7 @@ Singleton {
     // sobre una franja entera de lado a lado)
     readonly property bool conPildoras: pildoras || barra === "minimalista" || isla
     // Una sola isla arriba en el centro, que cambia de forma para enseñar lo
-    // que pasa (avisos, volumen, la canción...), con la lunita dentro
+    // que pasa (avisos, volumen, la canción...)
     // (barra/BarraIsla.qml). Los paneles cuelgan de ella, como en las islas
     readonly property bool isla: barra === "isla"
     readonly property bool minimalista: barra === "minimalista"

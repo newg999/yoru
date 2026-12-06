@@ -1,15 +1,15 @@
 // ============================================================================
 //  BarraIsla — una sola isla, una píldora como las de Yoru, arriba en el
-//  centro: en reposo, la lunita y la hora. Al abrirla se transforma (sin
+//  centro: en reposo, la hora. Al abrirla se transforma (sin
 //  rebotes) en sus páginas; cuando pasa algo, cambia de forma un momento
 //  para enseñarlo. (Ajustes › Barra y dock › Isla)
 //
-//    reposo     ( ◕‿◕  18:42 )                   (grabando: un punto rojo)
+//    reposo     ( 18:42 )                        (grabando: un punto rojo)
 //
 //    abierta    ╭──────────────────────────────╮
 //               │  Música ‹  Menú  › Segundo   │  tres páginas: se pasa de
 //               │          plano               │  una a otra deslizando
-//               │   ◕‿◕  18:42                 │
+//               │   18:42                      │
 //               │        jueves, 13 de nov.    │  Menú: buscar, volumen,
 //               │  [󰍉 Buscar             ]     │  brillo y botones
 //               │  [████ 󰕾 ──────── 80%]       │  Música: la canción en
@@ -30,12 +30,7 @@
 //      canción    ( [carátula]  Título · Artista   ılıl )    3 s al empezar una
 //      cargador   ( 󰂄  Cargando · 54% )                      2,5 s
 //
-//  La luna, Hotaru (Personaje.qml), seria: con música cabecea al ritmo, da
-//  un respingo con cada aviso, suda con poca batería, se duerme si no usas
-//  el equipo y te sigue con la mirada. Clic en ella: con música, abre la
-//  página de la música; sin música, guiña o se enciende ·
-//  mira hacia el escritorio al que vas · chispas con el cargador. Los
-//  paneles que se abren desde fuera (calendario, wifi...) cuelgan de la
+//  Los paneles que se abren desde fuera (calendario, wifi...) cuelgan de la
 //  isla (Paneles.islaUnica).
 // ============================================================================
 import QtQuick
@@ -94,13 +89,6 @@ PanelWindow {
         window: barra
         enabled: Despierto.activo && barra.backingWindowVisible
     }
-    // Sin usar el equipo un rato: la luna se duerme
-    IdleMonitor {
-        id: reposo
-        timeout: 180
-        respectInhibitors: true
-    }
-
     // Los paneles cuelgan de la isla
     Component.onCompleted: Paneles.islaUnica = Object.assign({}, Paneles.islaUnica, {[modelData.name]: isla})
 
@@ -134,7 +122,6 @@ PanelWindow {
         if (abierta) {
             buscar.text = "";
             enfocar();
-            luna.guino();
         }
     }
     Connections {
@@ -225,9 +212,6 @@ PanelWindow {
 
     readonly property var musica: Reproductor.actual
     readonly property bool sonando: musica?.isPlaying ?? false
-    // (la luna solo se mece con música: no con un vídeo cualquiera)
-    // (o la canción de YouTube tapada por un vídeo de otra pestaña)
-    readonly property bool sonandoMusica: (sonando && Reproductor.esMusica(musica)) || Reproductor.tapada !== null
 
     // ------------------------------------------------------- Actividades
     // Lo que enseña un momento (cerrada): "" · "aviso" · "volumen" · "micro"
@@ -272,7 +256,6 @@ PanelWindow {
             const e = Notificaciones.emergentes[0];
             if (!e || e === barra.aviso)
                 return;
-            luna.sorpresa();
             if (!barra.listo || !barra.enfocada || barra.panelAbierto || barra.abierta) {
                 // No se enseña: que no se quede pendiente para siempre
                 if (barra.listo && barra.enfocada)
@@ -286,11 +269,7 @@ PanelWindow {
     // Volumen, micrófono y brillo
     Connections {
         target: barra.salida?.audio ?? null
-        function onVolumeChanged() {
-            barra.mostrar("volumen", 1500);
-            if (barra.listo && barra.volumen >= 0.95)
-                luna.apretar();
-        }
+        function onVolumeChanged() { barra.mostrar("volumen", 1500); }
         function onMutedChanged() { barra.mostrar("volumen", 1500); }
     }
     Connections {
@@ -306,20 +285,7 @@ PanelWindow {
     readonly property string cancion: musica ? (musica.trackTitle ?? "") + "·" + (musica.trackArtist ?? "") : ""
     onCancionChanged: if (sonando && musica?.trackTitle && actividad !== "aviso") mostrar("cancion", 3200)
     // El cargador
-    onCargandoChanged: {
-        if (hayBateria && actividad !== "aviso")
-            mostrar("cargador", 2500);
-        if (cargando && listo)
-            luna.chispas();
-    }
-    // Al cambiar de escritorio, la luna mira hacia donde vas (arriba o abajo)
-    readonly property int escritorio: Niri.escritorios.find(e => e.output === modelData.name && e.is_active)?.idx ?? 0
-    property int _escritorioAntes: 0
-    onEscritorioChanged: {
-        if (listo && _escritorioAntes > 0)
-            luna.mirarHacia(0, escritorio > _escritorioAntes ? 1 : -1);
-        _escritorioAntes = escritorio;
-    }
+    onCargandoChanged: if (hayBateria && actividad !== "aviso") mostrar("cargador", 2500)
 
     // ------------------------------------------------------- La isla
     // Cómo se transforma: suave, sin rebote (como el resto de Yoru)
@@ -361,15 +327,9 @@ PanelWindow {
         color: reposando ? Tema.isla : Tema.sombra(Math.max(0.96, Ajustes.opacidadIslas))
         border.width: Tema.borde(1)
         border.color: Tema.islaBorde
-        // Sin recortar solo con la píldora ya en su sitio (así las chispas
-        // de la luna salen por encima); mientras encoge, sí: si
-        // no, lo que se iba se dibujaba fuera de ella
-        readonly property bool asentada: reposando
-            && Math.abs(width - (cajaReposo.implicitWidth + 2 * relleno)) < 1
-            && Math.abs(height - Tema.altoBarra) < 1
-            && cajaPaginas.opacity < 0.01 && cajaAviso.opacity < 0.01 && cajaNivel.opacity < 0.01
-            && cajaCancion.opacity < 0.01 && cajaCargador.opacity < 0.01
-        clip: !asentada
+        // Recorta: mientras crece o encoge, lo que llega o se va no se
+        // dibuja fuera de ella
+        clip: true
         Behavior on width { Suave {} }
         Behavior on height { Suave {} }
         Behavior on color { ColorAnimation { duration: Tema.normal } }
@@ -378,8 +338,7 @@ PanelWindow {
         function aportar(clave, cuanto) {}
         readonly property bool vacia: false
 
-        // Clic, gestos y arrastres sobre la isla · el ratón encima: la luna
-        // lo sigue con la mirada
+        // Clic, gestos y arrastres sobre la isla
         MouseArea {
             id: raton
             anchors.fill: parent
@@ -389,34 +348,14 @@ PanelWindow {
             property bool gastado: false
             onPressed: e => { desde = Qt.point(e.x, e.y); gastado = false; }
             onPositionChanged: e => {
-                // Para Hotaru: dónde está el ratón en la pantalla
-                const g = raton.mapToItem(null, e.x, e.y);
-                Raton.apuntar(barra.modelData, g.x, g.y);
                 if (pressed && !gastado)
                     gastado = barra.arrastre(e.x - desde.x, e.y - desde.y);
             }
             onClicked: e => {
                 if (gastado)
                     return;
-                // Clic en la luna: juega (en reposo o en la cabecera del menú)
-                const sobre = l => {
-                    const p = l.mapFromItem(raton, e.x, e.y);
-                    return l.visible && p.x >= -2 && p.y >= -2 && p.x <= l.width + 2 && p.y <= l.height + 2;
-                };
-                if (barra.abierta) {
-                    if (barra.pagina === 1 && sobre(lunaGrande))
-                        lunaGrande.jugar();
+                if (barra.abierta)
                     return;
-                }
-                // Clic en Hotaru: con música sonando, a la página de la música;
-                // sin música, juega
-                if (isla.reposando && e.button === Qt.LeftButton && sobre(luna)) {
-                    if (barra.sonando)
-                        barra.abrir(0);
-                    else
-                        luna.jugar();
-                    return;
-                }
                 if (barra.actividad === "aviso" && barra.aviso) {
                     const a = barra.aviso;
                     barra.terminar();
@@ -450,17 +389,6 @@ PanelWindow {
             scale: 0.96 + 0.04 * opacity
             Behavior on opacity { id: aparece1; Aparecer { entrando: aparece1.targetValue > 0.5 } }
 
-            Personaje {
-                id: luna
-                anchors.verticalCenter: parent.verticalCenter
-                tam: Tema.altoBarra - barra.m(7)
-                interactivo: true
-                contento: barra.sonandoMusica
-                dormido: reposo.isIdle
-                preocupado: barra.hayBateria && !barra.cargando && barra.carga <= 15
-                // Mira siempre al cursor (comun/Raton.qml)
-                pantalla: barra.modelData
-            }
             // Grabando: punto rojo y lo que lleva
             Row {
                 visible: Grabacion.grabando
@@ -625,7 +553,7 @@ PanelWindow {
                 height: cajaPaginas.actual.implicitHeight
                 property real desplazado: barra.pagina
                 // Solo se desliza con la isla ya abierta: al abrirla en otra
-                // página (clic en Hotaru, la canción...), aparece ya en ella
+                // página (la canción...), aparece ya en ella
                 Behavior on desplazado { enabled: barra.abierta; Suave {} }
 
                 // ---------------------------------------- Música
@@ -667,7 +595,7 @@ PanelWindow {
                             barra.hacer(() => Apps.abrir(app, barra.modelData));
                     }
 
-                    // La luna (grande), la hora y la fecha; a la derecha,
+                    // La hora y la fecha; a la derecha,
                     // portapapeles y ajustes
                     Item {
                         width: parent.width
@@ -675,16 +603,6 @@ PanelWindow {
                     Row {
                         id: cabeceraIsla
                         spacing: 12
-                        Personaje {
-                            id: lunaGrande
-                            anchors.verticalCenter: parent.verticalCenter
-                            tam: barra.m(40)
-                            interactivo: true
-                            contento: barra.sonandoMusica
-                            preocupado: barra.hayBateria && !barra.cargando && barra.carga <= 15
-                            pantalla: barra.modelData
-                            alcance: barra.m(260)
-                        }
                         Column {
                             anchors.verticalCenter: parent.verticalCenter
                             spacing: 1

@@ -114,7 +114,7 @@ ShellRoot {
         model: Quickshell.screens
         BarraIslas {}
     }
-    // O una sola isla viva arriba, con la lunita (barra/BarraIsla.qml)
+    // O una sola isla viva arriba (barra/BarraIsla.qml)
     LazyLoader {
         active: Ajustes.isla
         Variants {
