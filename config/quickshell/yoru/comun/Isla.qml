@@ -126,7 +126,12 @@ Rectangle {
     // y «vacia» de lo visible de dentro; enlazados, era un bucle)
     property bool plegada: false
     property bool recogida: true            // y su hueco ya cerrado
+    // Desvanecida (y fuera, por arriba): lo mismo, un instante después de
+    // «vacia». Con la opacidad enlazada a «vacia» era un bucle: lo visible de
+    // dentro depende de la opacidad de la isla
+    property bool apagada: false
     Component.onCompleted: {
+        apagada = vacia;
         plegada = vacia;
         recogida = vacia;
     }
@@ -134,6 +139,7 @@ Rectangle {
     // volvía a tocar lo visible y, con ello, la misma «vacia»)
     onVaciaChanged: Qt.callLater(cambiarVacia)
     function cambiarVacia() {
+        apagada = vacia;
         if (vacia) {
             if (!plegada && !plegar.running)
                 plegar.restart();
@@ -186,7 +192,7 @@ Rectangle {
     // Al irse, sube y se esconde por arriba de la pantalla (con la barra
     // abajo, por abajo; con la vertical, por el lado) mientras se funde; al
     // aparecer, baja desde ahí
-    opacity: vacia ? 0 : (1 - ida) * (1 - tapada)
+    opacity: apagada ? 0 : (1 - ida) * (1 - tapada)
     // Tapada por el panel de otra isla no se ve: tampoco atiende al ratón
     // (si no, se pasaba de canción pulsando en el calendario sin verla).
     // «enabled» se hereda: apaga también los MouseArea de sus módulos
@@ -195,8 +201,8 @@ Rectangle {
     visible: opacity > 0 || !recogida
     transform: Translate {
         readonly property real fuera: (isla.vertical ? Tema.anchoBarra : Tema.altoBarra) + Tema.margenBarra + 4
-        x: isla.vertical && isla.vacia ? -fuera : 0
-        y: !isla.vertical && isla.vacia ? (Ajustes.abajo ? fuera : -fuera) : 0
+        x: isla.vertical && isla.apagada ? -fuera : 0
+        y: !isla.vertical && isla.apagada ? (Ajustes.abajo ? fuera : -fuera) : 0
         Behavior on x { NumberAnimation { duration: Tema.rebote; easing.type: Easing.OutCubic } }
         Behavior on y { NumberAnimation { duration: Tema.rebote; easing.type: Easing.OutCubic } }
     }

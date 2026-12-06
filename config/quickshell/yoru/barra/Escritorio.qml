@@ -227,6 +227,7 @@ Scope {
                 color: tarjeta.colorUso
                 inclinacion: 2.5 * tarjeta.e
                 moviendo: escritorio.aLaVista
+                suave: escritorio.aLaVista
             }
         }
         Text {
