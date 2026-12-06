@@ -19,7 +19,10 @@ ShowFullPath=false
 RememberOpenedTabs=false
 OpenExternallyCalledFolderInNewTab=false
 ConfirmClosingMultipleTabs=false
-# Abajo, solo el texto: ni zoom ni barra de espacio libre
+# Abajo, solo el texto, en una franja a lo ancho (la «pequeña» flotaba en
+# una caja encima de los archivos y cortaba el texto): ni zoom ni barra de
+# espacio libre
+ShowStatusBar=FullWidth
 ShowZoomSlider=false
 ShowSpaceInfo=false
 # Sin el «+» que sale encima de cada icono al pasar el ratón

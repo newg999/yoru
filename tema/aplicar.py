@@ -249,7 +249,9 @@ def aplicar_kde(p):
     temporal.write_text(escribir_ini(actual))
     temporal.replace(destino)
     mezclar_base(REPO / "config" / "dolphinrc", CONFIG / "dolphinrc")
+    lugares_kde()
     aplicar_kvantum(p)
+    iconos_acento(p)
     # Las apps de KDE abiertas cambian al momento (0 = la paleta, 1 = la letra)
     for cambio in ("0", "1"):
         subprocess.run(["dbus-send", "--session", "--type=signal", "/KGlobalSettings",
@@ -324,7 +326,14 @@ def kvconfig_kvantum(texto, p, cristal):
         "no_window_pattern": "true",    # sin la textura de cristal rugoso
     }
     trucos = {"transparent_dolphin_view": "true" if cristal else "false"}
-    propias = {"[GeneralColors]": colores, "[%General]": generales, "[Hacks]": trucos}
+    # Sin el recuadro punteado alrededor del elemento con el foco (en
+    # Dolphin salía en el primer archivo nada más abrir)
+    foco = {"frame": "false"}
+    # El asa entre paneles (el lateral de Dolphin), invisible: se sigue
+    # pudiendo arrastrar, pero no queda una barrita suelta a media altura
+    separador = {"indicator.size": "0"}
+    propias = {"[GeneralColors]": colores, "[%General]": generales, "[Hacks]": trucos,
+               "[Focus]": foco, "[Splitter]": separador}
     seccion, salida, puestas = "", [], set()
 
     def cerrar():
@@ -347,6 +356,12 @@ def kvconfig_kvantum(texto, p, cristal):
                 linea = f"{clave}={p['acento'] if valor.lower() == '#9bccff' else p['texto']}"
         salida.append(linea)
     cerrar()
+    # Las secciones de Yoru que el tema base no trae, enteras al final
+    vistas = {l for l in texto.splitlines() if l.startswith("[")}
+    for nombre, claves in propias.items():
+        if nombre not in vistas:
+            salida.append(nombre)
+            salida.extend(f"{clave}={valor}" for clave, valor in claves.items())
     return "\n".join(salida) + "\n"
 
 
@@ -366,6 +381,32 @@ def aplicar_kvantum(p):
     actual.setdefault("[General]", {})["theme"] = "Yoru"
     actual.setdefault("[Applications]", {})["YoruCristal"] = ", ".join(KVANTUM_CRISTAL)
     elegido.write_text(escribir_ini(actual))
+
+
+def lugares_kde():
+    """El panel de lugares de Dolphin (y de los diálogos de KDE), sin las
+    secciones «Remotos» y «Recientes»: solo Lugares y Dispositivos. KDE lo
+    guarda en user-places.xbel (lo crea al abrir Dolphin por primera vez)"""
+    import re
+    xbel = Path.home() / ".local/share/user-places.xbel"
+    if not xbel.exists():
+        return
+    texto = xbel.read_text()
+    nuevo = texto
+    for grupo in ("Remote", "RecentlySaved", "SearchFor", "Tags"):
+        nuevo = re.sub(rf"<GroupState-{grupo}-IsHidden>false<", f"<GroupState-{grupo}-IsHidden>true<", nuevo)
+    if nuevo != texto:
+        xbel.write_text(nuevo)
+
+
+def iconos_acento(p):
+    """Las carpetas del tema de iconos Yoru van del acento (tema/iconos.py):
+    si el acento ha cambiado, se tiñen de nuevo"""
+    indice = Path.home() / ".local/share/icons/Yoru/index.theme"
+    if not indice.exists() or p["acento"].lower() in indice.read_text().lower():
+        return
+    subprocess.run(["python3", str(REPO / "tema" / "iconos.py"), p["acento"].lower()],
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def fuentes_kde():

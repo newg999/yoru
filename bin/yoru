@@ -487,8 +487,9 @@ cmd_kdeglobals() {
     python3 "$REPO/tema/aplicar.py" --kde
 }
 
-# El tema de iconos «Yoru» (Papirus-Dark con las carpetas grises, ver
-# tema/iconos.py): se rehace si falta o si Papirus se ha actualizado
+# El tema de iconos «Yoru» (Papirus-Dark con las carpetas del color de
+# acento, ver tema/iconos.py): se rehace si falta o si Papirus se ha
+# actualizado (si cambia el acento, lo rehace tema/aplicar.py)
 _iconos_yoru() {
     local yoru="$HOME/.local/share/icons/Yoru/index.theme"
     local papirus=/usr/share/icons/Papirus-Dark/index.theme
