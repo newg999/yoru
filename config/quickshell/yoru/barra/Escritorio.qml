@@ -197,7 +197,9 @@ Scope {
     readonly property color fondo: Tema.sombra(Widgets.opacidad)
 
     // Tarjeta: icono arriba a la izquierda, nombre arriba a la derecha, y el
-    // color subiendo desde abajo hasta «uso» (de 0 a 1)
+    // color subiendo desde abajo hasta «uso» (de 0 a 1). El texto, claro
+    // sobre el fondo y oscuro dentro del agua, partido justo por la línea
+    // (antes cambiaba de golpe al 32 % y lo de en medio no se leía)
     component Tarjeta: Rectangle {
         id: tarjeta
         property real e: escritorio.escala
@@ -207,8 +209,6 @@ Scope {
         property string detalle: ""
         property real uso: 0
         property color colorUso: Tema.blanco   // el del agua (la batería, por colores)
-        // El texto de abajo sobre el color: oscuro
-        readonly property bool tapado: uso > 0.32
 
         width: Math.round(118 * e)
         height: Math.round(76 * e)
@@ -222,6 +222,7 @@ Scope {
             radius: tarjeta.radius
             color: "transparent"
             Agua {
+                id: agua
                 anchors.fill: parent
                 nivel: tarjeta.uso
                 color: tarjeta.colorUso
@@ -230,36 +231,57 @@ Scope {
                 suave: escritorio.aLaVista
             }
         }
+        Rotulos { de: tarjeta; claros: true }
+        // Lo que queda dentro del agua, en oscuro
+        Item {
+            anchors.bottom: parent.bottom
+            width: parent.width
+            height: Math.round(tarjeta.height * agua.visto)
+            clip: true
+            Rotulos {
+                de: tarjeta
+                claros: false
+                y: parent.height - tarjeta.height
+            }
+        }
+    }
+    component Rotulos: Item {
+        id: rotulos
+        required property Item de          // su Tarjeta
+        property bool claros: true
+        readonly property real e: de.e
+        width: de.width
+        height: de.height
         Text {
-            x: Math.round(10 * tarjeta.e); y: Math.round(8 * tarjeta.e)
-            text: tarjeta.icono
+            x: Math.round(10 * rotulos.e); y: Math.round(8 * rotulos.e)
+            text: rotulos.de.icono
             font.family: Tema.mono
-            font.pixelSize: Math.round(12 * tarjeta.e)
-            color: tarjeta.uso > 0.82 ? Tema.oscuro : Tema.gris
+            font.pixelSize: Math.round(12 * rotulos.e)
+            color: rotulos.claros ? Tema.gris : Tema.oscuro
         }
         Mono {
-            e: tarjeta.e
-            anchors { right: parent.right; rightMargin: Math.round(10 * tarjeta.e) }
-            y: Math.round(8 * tarjeta.e)
-            width: Math.min(implicitWidth, tarjeta.width - Math.round(36 * tarjeta.e))
+            e: rotulos.e
+            anchors { right: parent.right; rightMargin: Math.round(10 * rotulos.e) }
+            y: Math.round(8 * rotulos.e)
+            width: Math.min(implicitWidth, rotulos.width - Math.round(36 * rotulos.e))
             elide: Text.ElideRight
-            text: tarjeta.nombre
-            font.pixelSize: Math.round(9 * tarjeta.e)
-            color: tarjeta.uso > 0.82 ? Tema.oscuro : Tema.gris
+            text: rotulos.de.nombre
+            font.pixelSize: Math.round(9 * rotulos.e)
+            color: rotulos.claros ? Tema.gris : Tema.oscuro
         }
         Mono {
-            e: tarjeta.e
-            anchors { left: parent.left; leftMargin: Math.round(10 * tarjeta.e); bottom: parent.bottom; bottomMargin: Math.round(10 * tarjeta.e) }
-            text: tarjeta.detalle
-            font.pixelSize: Math.round(9 * tarjeta.e)
-            color: tarjeta.tapado ? Tema.sombra(0.75) : Tema.gris
+            e: rotulos.e
+            anchors { left: parent.left; leftMargin: Math.round(10 * rotulos.e); bottom: parent.bottom; bottomMargin: Math.round(10 * rotulos.e) }
+            text: rotulos.de.detalle
+            font.pixelSize: Math.round(9 * rotulos.e)
+            color: rotulos.claros ? Tema.gris : Tema.sombra(0.75)
         }
         Mono {
-            e: tarjeta.e
-            anchors { right: parent.right; rightMargin: Math.round(10 * tarjeta.e); bottom: parent.bottom; bottomMargin: Math.round(7 * tarjeta.e) }
-            text: tarjeta.valor
-            font.pixelSize: Math.round(17 * tarjeta.e)
-            color: tarjeta.tapado ? Tema.oscuro : Tema.texto
+            e: rotulos.e
+            anchors { right: parent.right; rightMargin: Math.round(10 * rotulos.e); bottom: parent.bottom; bottomMargin: Math.round(7 * rotulos.e) }
+            text: rotulos.de.valor
+            font.pixelSize: Math.round(17 * rotulos.e)
+            color: rotulos.claros ? Tema.texto : Tema.oscuro
         }
     }
 

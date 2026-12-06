@@ -26,13 +26,31 @@ Item {
     property real inclinacion: 2        // lo que sube/baja la superficie en cada borde (px)
     property bool moviendo: false
     property int vaiven: 2200           // ms de un lado al otro
-    // false = el nivel salta sin animar (tapada por una ventana: si no, cada
-    // cambio de la CPU tenía la ventana pintando casi un segundo sin verse)
+    // false = los cambios pequeños (menos de un 4 %, la CPU que sube y baja
+    // sin parar) saltan sin animar; los grandes, siempre suaves. Si no, cada
+    // cambio tenía la ventana pintando casi un segundo, se viera o no
     property bool suave: true
 
     // El nivel sube y baja suave
-    property real visto: Math.max(0, Math.min(1, nivel))
-    Behavior on visto { enabled: agua.suave; NumberAnimation { duration: 900; easing.type: Easing.OutCubic } }
+    readonly property real objetivo: Math.max(0, Math.min(1, nivel))
+    property real visto: 0
+    Component.onCompleted: visto = objetivo
+    onObjetivoChanged: {
+        if (suave || Math.abs(objetivo - visto) > 0.04) {
+            subir.to = objetivo;
+            subir.restart();
+        } else {
+            subir.stop();
+            visto = objetivo;
+        }
+    }
+    NumberAnimation {
+        id: subir
+        target: agua
+        property: "visto"
+        duration: 900
+        easing.type: Easing.OutCubic
+    }
 
     // Al cambiar bastante el nivel (más de un 5 %), el vaso «se mueve»: más
     // vaivén que se va calmando. Los cambios pequeños (la CPU sube y baja
