@@ -1,0 +1,65 @@
+diff --git a/crates/strata-app/src/entry_icon/mod.rs b/crates/strata-app/src/entry_icon/mod.rs
+index 1607508..ee5f47e 100644
+--- a/crates/strata-app/src/entry_icon/mod.rs
++++ b/crates/strata-app/src/entry_icon/mod.rs
+@@ -302,6 +302,30 @@ fn affix_pattern_icon(name: &str) -> Option<&'static str> {
+         .map(|(_, _, icon)| *icon)
+ }
+ 
++/// Yoru: an icon and a colour of its own for each everyday kind of file.
++fn yoru_extension_icon(lowered: &str) -> Option<&'static str> {
++    let (_, extension) = lowered.rsplit_once('.')?;
++    Some(match extension {
++        "pdf" => "strata-ctp-yoru-pdf",
++        "doc" | "docx" | "docm" | "dotx" | "odt" | "ott" | "rtf" | "pages" => {
++            "strata-ctp-yoru-documento"
++        }
++        "epub" | "mobi" | "azw3" | "cbz" | "cbr" | "djvu" => "strata-ctp-yoru-libro",
++        "stl" | "3mf" | "step" | "stp" | "fcstd" | "gcode" | "blend" => "strata-ctp-yoru-modelo",
++        _ => match fallback_extension_icon(extension)? {
++            FILE_SPREADSHEET => "strata-ctp-yoru-hoja",
++            PRESENTATION => "strata-ctp-yoru-presentacion",
++            FILE_ARCHIVE => "strata-ctp-yoru-comprimido",
++            FILE_AUDIO => "strata-ctp-yoru-musica",
++            VIDEOS => "strata-ctp-yoru-video",
++            PICTURES => "strata-ctp-yoru-imagen",
++            BOX => "strata-ctp-yoru-paquete",
++            DISC => "strata-ctp-yoru-disco",
++            _ => return None,
++        },
++    })
++}
++
+ fn fallback_extension_icon(extension: &str) -> Option<&'static str> {
+     extension_icon_map().get(extension).copied()
+ }
+@@ -343,6 +367,9 @@ fn icon_for_lowercased_name(original: &str, lowered: &str) -> &'static str {
+     if let Some(icon) = affix_pattern_icon(original) {
+         return icon;
+     }
++    if let Some(icon) = yoru_extension_icon(lowered) {
++        return icon;
++    }
+     if let Some(icon) = catppuccin::icon_for_lowercased_extension(lowered) {
+         return icon;
+     }
+diff --git a/crates/strata-components/src/thumbnails/part.rs b/crates/strata-components/src/thumbnails/part.rs
+index 5119351..bb03bda 100644
+--- a/crates/strata-components/src/thumbnails/part.rs
++++ b/crates/strata-components/src/thumbnails/part.rs
+@@ -242,7 +242,14 @@ fn dims(kind: EntryKind, marked: bool) -> bool {
+ 
+ /// The thumbnail key an entry draws when thumbnails are on: none while a custom glyph is set.
+ pub(crate) fn shown_thumbnail(entry: Entry<'_>) -> Option<crate::contract::ThumbKey> {
+-    entry.thumbnail.filter(|_| entry.glyph.is_none())
++    // Yoru: a cover or a page is unreadable at a row's size, so these keep their icon.
++    let icon_says_more = matches!(
++        entry.icon,
++        "strata-ctp-yoru-musica" | "strata-ctp-yoru-pdf"
++    );
++    entry
++        .thumbnail
++        .filter(|_| entry.glyph.is_none() && !icon_says_more)
+ }
+ 
+ fn wears_folder_badge(look: &Look, entry: Entry<'_>) -> bool {
