@@ -36,6 +36,7 @@
 
 import hashlib
 import json
+import re
 import os
 import subprocess
 import sys
@@ -401,8 +402,8 @@ def lugares_kde():
 
 
 def tema_strata(p):
-    """El tema «Yoru» de Strata (gestor de archivos). Se elige una vez en sus
-    ajustes › Apariencia; vigila el archivo y cambia en vivo con el tema"""
+    """El tema «Yoru» de Strata (gestor de archivos). Lo elige install.sh (o en
+    sus ajustes › Apariencia); vigila el archivo y cambia en vivo con el tema"""
     carpeta = CONFIG / "strata" / "themes"
     if not carpeta.parent.exists():     # (sin Strata, nada)
         return
@@ -422,6 +423,30 @@ def tema_strata(p):
     temporal = carpeta / "yoru.tmp"
     temporal.write_text("".join(f'{clave} = "{valor}"\n' for clave, valor in colores.items()))
     temporal.replace(carpeta / "yoru.toml")
+    letra_strata(carpeta.parent / "settings.toml")
+
+
+def letra_strata(archivo):
+    """La letra de Yoru en Strata, si usa el tema «Yoru». Solo lee sus ajustes
+    al arrancar: abierto, se nota al volver a abrirlo"""
+    try:
+        texto = archivo.read_text()
+    except OSError:
+        return
+    if not re.search(r'^theme = "yoru"$', texto, re.M):
+        return
+    fuente, px = letra_yoru()
+    nuevo = texto
+    for clave, valor in (("interface_font", json.dumps(fuente, ensure_ascii=False)), ("text_size", px)):
+        linea = f"{clave} = {valor}"
+        nuevo, veces = re.subn(rf"^{clave} = .*$", lambda _: linea, nuevo, flags=re.M)
+        if not veces:       # (arriba: al final podría caer dentro de una [sección])
+            nuevo = f"{linea}\n{nuevo}"
+    if nuevo != texto:
+        temporal = archivo.with_suffix(".tmp")
+        temporal.touch(mode=0o600)
+        temporal.write_text(nuevo)
+        temporal.replace(archivo)
 
 
 def iconos_acento(p):
@@ -434,9 +459,9 @@ def iconos_acento(p):
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
-def fuentes_kde():
-    """La letra de Yoru (Ajustes › Aspecto: ~/.local/state/yoru/ajustes.json)
-    para las apps Qt, en puntos: la barra la mide en px (13 px ≈ 10 pt)"""
+def letra_yoru():
+    """La letra de Yoru y su tamaño en px (Ajustes › Aspecto:
+    ~/.local/state/yoru/ajustes.json)"""
     fuente, px = "Noto Sans", 13
     try:
         ajustes = json.loads((ESTADO.parent / "ajustes.json").read_text())
@@ -444,6 +469,13 @@ def fuentes_kde():
         px = int(ajustes.get("letra") or px)
     except (OSError, ValueError):
         pass
+    return fuente, px
+
+
+def fuentes_kde():
+    """La letra de Yoru para las apps Qt, en puntos: la barra la mide en px
+    (13 px ≈ 10 pt)"""
+    fuente, px = letra_yoru()
     pt = max(8, round(px * 0.75))
     qt = lambda nombre, tam: f"{nombre},{tam},-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
     return {

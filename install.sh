@@ -1275,6 +1275,31 @@ shell_zsh() {
     fi
 }
 
+# Strata con el tema «Yoru» (los colores los escribe tema/aplicar.py, que
+# necesita la carpeta ya hecha) y sin la vista previa que salta al seleccionar
+# un archivo. Solo si sigue con su tema de fábrica: lo elegido a mano se respeta
+strata_ajustes() {
+    command -v strata >/dev/null || return 0
+    paso "Strata (gestor de archivos)"
+    local archivo="$CONFIG_DIR/strata/settings.toml" linea
+    mkdir -p "$CONFIG_DIR/strata"
+    [[ -e "$archivo" ]] || install -m 600 /dev/null "$archivo"
+    if grep -q '^theme = ' "$archivo" && ! grep -q '^theme = "tokyo-night"$' "$archivo"; then
+        ok "Ya estaba configurado"
+        return 0
+    fi
+    for linea in 'mode = "theme"' 'single_click_previews = false' 'theme = "yoru"'; do
+        if grep -q "^${linea%% *} = " "$archivo"; then
+            sed -i "s/^${linea%% *} = .*/$linea/" "$archivo"
+        else
+            # (arriba: al final podría caer dentro de una [sección])
+            printf '%s\n%s\n' "$linea" "$(cat "$archivo")" > "$archivo.tmp"
+            cat "$archivo.tmp" > "$archivo" && rm "$archivo.tmp"
+        fi
+    done
+    ok "Tema Yoru y sin vista previa al seleccionar (si está abierto, reinícialo)"
+}
+
 # -------------------------------------------------------------------- Tema
 # Genera los archivos de colores (~/.local/state/yoru/tema/) que incluyen
 # niri, kitty y la barra. Respeta el modo que ya tuvieras.
@@ -1366,6 +1391,7 @@ case "${1:-}" in
         activar_barra
         ajustes_gtk
         shell_zsh
+        strata_ajustes
         tema_colores
         validar ;;
     "")
@@ -1392,6 +1418,7 @@ case "${1:-}" in
         activar_barra
         ajustes_gtk
         shell_zsh
+        strata_ajustes
         tema_colores
         validar ;;
     *)
