@@ -269,7 +269,7 @@ Item {
                     color: elegido ? Tema.blanco : lateralRaton.containsMouse ? Tema.claro(0.18) : Tema.claro(0.08)
                     border.width: 1
                     border.color: Tema.claro(0.15)
-                    Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                    Behavior on color { ColorAnimation { duration: Tema.hover } }
                     Texto {
                         anchors.centerIn: parent
                         text: lateral.modelData.icono

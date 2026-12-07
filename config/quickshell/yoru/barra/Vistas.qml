@@ -153,7 +153,7 @@ Item {
                             color: raton.containsMouse ? Tema.claro(0.10) : enfocada ? Tema.claro(0.06) : "transparent"
                             border.width: enfocada ? 1 : 0
                             border.color: Tema.claro(0.18)
-                            Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                            Behavior on color { ColorAnimation { duration: Tema.hover } }
 
                             scale: raton.pressed ? 0.96 : 1
                             Behavior on scale { NumberAnimation { duration: Tema.rebote * 0.6; easing.type: Easing.OutBack; easing.overshoot: 2 } }
@@ -199,8 +199,8 @@ Item {
                                 radius: Tema.esquina(6)
                                 opacity: raton.containsMouse || cerrarRaton.containsMouse ? 1 : 0
                                 color: cerrarRaton.containsMouse ? Tema.rojo : "transparent"
-                                Behavior on opacity { NumberAnimation { duration: Tema.rapida } }
-                                Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                                Behavior on opacity { NumberAnimation { duration: Tema.hover } }
+                                Behavior on color { ColorAnimation { duration: Tema.hover } }
                                 Texto {
                                     anchors.centerIn: parent
                                     text: "󰅖"

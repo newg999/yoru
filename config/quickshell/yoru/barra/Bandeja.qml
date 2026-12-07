@@ -87,7 +87,7 @@ Isla {
                 source: elemento.modelData.icon
                 mipmap: true
                 scale: (raton.containsMouse ? 1.18 : 1) * 20 / 24
-                Behavior on scale { NumberAnimation { duration: Tema.rapida; easing.type: Easing.OutCubic } }
+                Behavior on scale { NumberAnimation { duration: Tema.hover; easing.type: Easing.OutCubic } }
             }
 
             // Brillo al pasar el ratón
@@ -96,7 +96,7 @@ Isla {
                 width: 26; height: 26; radius: Tema.esquina(8)
                 color: Tema.blanco
                 opacity: raton.containsMouse ? 0.08 : 0
-                Behavior on opacity { NumberAnimation { duration: Tema.rapida } }
+                Behavior on opacity { NumberAnimation { duration: Tema.hover } }
             }
 
             // Aviso (needs attention): puntito rojo

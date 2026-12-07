@@ -59,7 +59,7 @@ Isla {
                 height: 24
                 radius: Math.min(Tema.radio, 8)
                 color: elemento.enfocada ? Tema.activo : raton.containsMouse ? Tema.cajaHover : "transparent"
-                Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                Behavior on color { ColorAnimation { duration: Tema.hover } }
             }
 
             Texto {
@@ -70,7 +70,7 @@ Isla {
                     : elemento.enfocada || raton.containsMouse ? Tema.blanco
                     : elemento.aqui ? Tema.claro(0.7)
                     : Tema.tenue
-                Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                Behavior on color { ColorAnimation { duration: Tema.hover } }
             }
 
             MouseArea {

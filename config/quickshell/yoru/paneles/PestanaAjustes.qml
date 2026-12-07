@@ -134,7 +134,7 @@ Item {
                         color: tarjetaRaton.containsMouse ? Tema.cajaHover : Tema.caja
                         border.width: elegido ? 2 : 1
                         border.color: elegido ? Tema.blanco : Tema.claro(0.10)
-                        Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                        Behavior on color { ColorAnimation { duration: Tema.hover } }
 
                         Column {
                             anchors { left: parent.left; leftMargin: 14; right: parent.right; rightMargin: 14; verticalCenter: parent.verticalCenter }

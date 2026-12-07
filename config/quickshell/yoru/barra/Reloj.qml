@@ -50,7 +50,7 @@ Isla {
     Texto {
         text: isla.vertical ? "··" : "•"
         color: isla.iluminada ? Tema.gris : Tema.tenue
-        Behavior on color { ColorAnimation { duration: Tema.rapida } }
+        Behavior on color { ColorAnimation { duration: Tema.hover } }
         height: isla.vertical ? 10 : Tema.altoBarra
     }
     Modulo {

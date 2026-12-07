@@ -252,7 +252,7 @@ Scope {
                                     height: 38
                                     radius: Tema.esquina(10)
                                     color: !elegida && filaRaton.containsMouse ? Tema.cajaHover : "transparent"
-                                    Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                                    Behavior on color { ColorAnimation { duration: Tema.hover } }
                                     Seleccion { activa: fila.elegida; radio: fila.radius }
 
                                     Row {

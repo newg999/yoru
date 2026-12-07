@@ -86,7 +86,7 @@ Item {
                 font.pixelSize: 20
                 color: atrasRaton.containsMouse ? pagina.acento : Tema.texto
                 scale: atrasRaton.pressed ? 0.85 : atrasRaton.containsMouse ? 1.12 : 1
-                Behavior on scale { NumberAnimation { duration: Tema.normal; easing.type: Easing.OutBack } }
+                Behavior on scale { NumberAnimation { duration: Tema.muelle; easing.type: Easing.OutBack } }
                 MouseArea { id: atrasRaton; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Paneles.atras() }
             }
             Texto {
@@ -103,7 +103,7 @@ Item {
                 font.pixelSize: 17
                 color: ajustesRaton.containsMouse ? pagina.acento : Tema.gris
                 scale: ajustesRaton.pressed ? 0.85 : ajustesRaton.containsMouse ? 1.12 : 1
-                Behavior on scale { NumberAnimation { duration: Tema.normal; easing.type: Easing.OutBack } }
+                Behavior on scale { NumberAnimation { duration: Tema.muelle; easing.type: Easing.OutBack } }
                 MouseArea {
                     id: ajustesRaton
                     anchors.fill: parent
@@ -133,7 +133,7 @@ Item {
                 color: pagina.mudo ? Tema.claro(0.08) : pagina.acento
                 Behavior on color { ColorAnimation { duration: Tema.normal } }
                 scale: mudoRaton.pressed ? 0.9 : mudoRaton.containsMouse ? 1.06 : 1
-                Behavior on scale { NumberAnimation { duration: Tema.rapida; easing.type: Easing.OutBack } }
+                Behavior on scale { NumberAnimation { duration: Tema.muelle; easing.type: Easing.OutBack } }
                 Texto {
                     anchors.centerIn: parent
                     text: pagina.mudo ? "󰖁" : pagina.volumen < 0.34 ? "󰕿" : pagina.volumen < 0.67 ? "󰖀" : "󰕾"
@@ -307,7 +307,7 @@ Item {
                     anchors.fill: parent
                     radius: Tema.esquina(14)
                     color: fila.elegida ? pagina.tinte(0.14) : filaHover.hovered ? Tema.caja : "transparent"
-                    Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                    Behavior on color { ColorAnimation { duration: Tema.hover } }
                 }
                 Rectangle {
                     x: 0; y: 16

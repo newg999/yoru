@@ -246,7 +246,7 @@ Column {
                             fillMode: Image.PreserveAspectCrop
                             asynchronous: true
                             opacity: nuevo.bajandolo ? 0.4 : sobre.containsMouse ? 1 : 0.85
-                            Behavior on opacity { NumberAnimation { duration: Tema.rapida } }
+                            Behavior on opacity { NumberAnimation { duration: Tema.hover } }
                         }
                     }
 

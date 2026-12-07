@@ -169,7 +169,7 @@ Column {
         height: 36
         radius: Tema.esquina(8)
         color: filaRaton.containsMouse || resaltada ? Tema.cajaHover : "transparent"
-        Behavior on color { ColorAnimation { duration: Tema.rapida } }
+        Behavior on color { ColorAnimation { duration: Tema.hover } }
 
         Row {
             anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter }
@@ -255,7 +255,7 @@ Column {
                     height: 26
                     radius: Tema.esquina(8)
                     color: lugarRaton.containsMouse || clima.buscando ? Tema.cajaHover : Tema.claro(0.06)
-                    Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                    Behavior on color { ColorAnimation { duration: Tema.hover } }
                     Row {
                         id: lugarFila
                         anchors.centerIn: parent

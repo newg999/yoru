@@ -133,7 +133,7 @@ Panel {
             height: 26
             radius: Tema.esquina(6)
             color: botonRaton.containsMouse ? Tema.claro(0.14) : Tema.claro(0.07)
-            Behavior on color { ColorAnimation { duration: Tema.rapida } }
+            Behavior on color { ColorAnimation { duration: Tema.hover } }
             Texto {
                 id: textoBoton
                 anchors.centerIn: parent
@@ -235,7 +235,7 @@ Panel {
                         height: 80
                         radius: Tema.esquina(8)
                         color: ancladaRaton.containsMouse ? Tema.claro(0.08) : "transparent"
-                        Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                        Behavior on color { ColorAnimation { duration: Tema.hover } }
                         MouseArea {
                             id: ancladaRaton
                             anchors.fill: parent
@@ -252,7 +252,7 @@ Panel {
                             source: Quickshell.iconPath(anclada.modelData.icon, true) || Quickshell.iconPath("application-x-executable")
                             asynchronous: true
                             scale: ancladaRaton.pressed ? 0.85 : ancladaRaton.containsMouse ? 1.08 : 1
-                            Behavior on scale { NumberAnimation { duration: Tema.rebote * 0.7; easing.type: Easing.OutBack; easing.overshoot: 2.4 } }
+                            Behavior on scale { NumberAnimation { duration: Tema.muelle; easing.type: Easing.OutBack; easing.overshoot: 2.4 } }
                         }
                         // La fijada en la barra lleva un puntito
                         Rectangle {
@@ -291,7 +291,7 @@ Panel {
                         height: 50
                         radius: Tema.esquina(8)
                         color: recienteRaton.containsMouse ? Tema.claro(0.08) : "transparent"
-                        Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                        Behavior on color { ColorAnimation { duration: Tema.hover } }
                         MouseArea {
                             id: recienteRaton
                             anchors.fill: parent
@@ -495,7 +495,7 @@ Panel {
                 height: 36
                 radius: Tema.esquina(8)
                 color: panel.menuApagar ? Tema.claro(0.14) : apagarRaton.containsMouse ? Tema.claro(0.08) : "transparent"
-                Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                Behavior on color { ColorAnimation { duration: Tema.hover } }
                 Texto {
                     anchors.centerIn: parent
                     text: "󰐥"

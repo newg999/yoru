@@ -159,7 +159,7 @@ Panel {
                         color: elegida ? Tema.seleccion : pestanaRaton.containsMouse ? Tema.cajaHover : "transparent"
                         border.width: 1
                         border.color: elegida ? Tema.seleccionBorde : "transparent"
-                        Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                        Behavior on color { ColorAnimation { duration: Tema.hover } }
                         Row {
                             anchors.centerIn: parent
                             spacing: 8

@@ -432,7 +432,7 @@ PanelWindow {
                 color: icono.sel ? Tema.conAlfa(Tema.blanco, 0.2) : raton.containsMouse ? Tema.claro(0.1) : Tema.claro(0)
                 border.width: icono.sel ? 1 : 0
                 border.color: Tema.conAlfa(Tema.blanco, 0.45)
-                Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                Behavior on color { ColorAnimation { duration: Tema.hover } }
             }
 
             // La imagen: miniatura (con su marco) o el icono del tipo
@@ -673,7 +673,7 @@ PanelWindow {
                         radius: Tema.esquina(8)
                         color: !opcionRaton.containsMouse ? "transparent"
                             : opcion.modelData.peligro ? Tema.conAlfa(Tema.rojo, 0.2) : Tema.cajaHover
-                        Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                        Behavior on color { ColorAnimation { duration: Tema.hover } }
                         Texto {
                             x: 10
                             anchors.verticalCenter: parent.verticalCenter

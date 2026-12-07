@@ -122,7 +122,7 @@ PanelWindow {
                             radius: Tema.esquina(9)
                             color: Tema.blanco
                             opacity: raton.containsMouse ? 0.08 : 0
-                            Behavior on opacity { NumberAnimation { duration: Tema.rapida } }
+                            Behavior on opacity { NumberAnimation { duration: Tema.hover } }
                         }
 
                         IconImage {
@@ -139,7 +139,7 @@ PanelWindow {
                             // Crece un poco hacia arriba al pasar el ratón
                             transformOrigin: Item.Bottom
                             scale: (raton.pressed ? 1.05 : raton.containsMouse ? 1.16 : 1) * dock.icono / grande
-                            Behavior on scale { NumberAnimation { duration: Tema.rapida; easing.type: Easing.OutCubic } }
+                            Behavior on scale { NumberAnimation { duration: Tema.hover; easing.type: Easing.OutCubic } }
                         }
 
                         // Ventanas abiertas: hasta 3 puntitos; el de la app con el

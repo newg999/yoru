@@ -219,7 +219,7 @@ Column {
                     width: 42; height: 42; radius: 21
                     color: Tema.blanco
                     scale: playRaton.pressed ? 0.92 : playRaton.containsMouse ? 1.06 : 1
-                    Behavior on scale { NumberAnimation { duration: Tema.normal; easing.type: Easing.OutCubic } }
+                    Behavior on scale { NumberAnimation { duration: Tema.hover; easing.type: Easing.OutCubic } }
                     Texto {
                         anchors.centerIn: parent
                         // (el de pausa, centrado; el de play, un poco a la derecha: se ve centrado)

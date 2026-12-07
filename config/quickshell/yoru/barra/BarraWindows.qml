@@ -81,7 +81,7 @@ PanelWindow {
         // (sin ratón, blanco transparente: "transparent" es negro y al
         // animar pasaba por un gris oscuro)
         color: encendido ? Tema.claro(hover ? 0.16 : 0.11) : hover ? Tema.claro(0.08) : Tema.claro(0)
-        Behavior on color { ColorAnimation { duration: Tema.rapida } }
+        Behavior on color { ColorAnimation { duration: Tema.hover } }
         Item {
             id: dentro
             anchors.centerIn: parent
@@ -277,7 +277,7 @@ PanelWindow {
                         radius: 1.5
                         color: tarea.enfocada ? Tema.blanco : Tema.claro(0.5)
                         Behavior on width { NumberAnimation { duration: Tema.rebote; easing.type: Easing.OutBack; easing.overshoot: 1.8 } }
-                        Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                        Behavior on color { ColorAnimation { duration: Tema.hover } }
                     }
 
                     // Sus ventanas en tarjetas, encima (Vistas.qml), tras un

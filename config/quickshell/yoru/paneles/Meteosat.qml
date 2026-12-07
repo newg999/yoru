@@ -683,7 +683,7 @@ Scope {
                             height: 34
                             radius: 17
                             color: elegido ? Tema.blanco : chipRaton.containsMouse ? Tema.cajaHover : "transparent"
-                            Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                            Behavior on color { ColorAnimation { duration: Tema.hover } }
                             Row {
                                 id: filaChip
                                 anchors.centerIn: parent

@@ -147,6 +147,12 @@ Singleton {
     // ----------------------------------------------------------- Animaciones
     readonly property int rapida: Ajustes.animaciones ? 120 : 0
     readonly property int normal: Ajustes.animaciones ? 220 : 0
+    // Lo que cambia al pasar el ratón: casi al momento, que no parezca que
+    // el ratón va con retraso (con más, a 240 Hz se nota que va detrás)
+    readonly property int hover: Ajustes.animaciones ? 70 : 0
+    // Crecer con un muelle al pasar el ratón (fichas, iconos de las islas,
+    // botones de los paneles): corto, que el rebote no se note como retraso
+    readonly property int muelle: Ajustes.animaciones ? 120 : 0
     // Con rebote (Easing.OutBack), como el dock: lo que crece, se abre o se
     // pulsa se pasa un poco y vuelve
     readonly property int rebote: Ajustes.animaciones ? 420 : 0

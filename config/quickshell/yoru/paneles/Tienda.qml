@@ -254,7 +254,7 @@ Panel {
         color: peligro ? Tema.conAlfa(Tema.rojo, raton.containsMouse ? 0.35 : 0.2)
             : fuerte ? (raton.containsMouse ? Tema.blanco : Tema.claro(0.85))
             : raton.containsMouse ? Tema.cajaHover : Tema.caja
-        Behavior on color { ColorAnimation { duration: Tema.rapida } }
+        Behavior on color { ColorAnimation { duration: Tema.hover } }
 
         Row {
             id: interior

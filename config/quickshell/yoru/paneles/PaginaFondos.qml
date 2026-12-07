@@ -75,7 +75,7 @@ Item {
                 color: Tema.claro(0.06)
                 clip: true
                 scale: tarjetaRaton.containsMouse ? 1.04 : 1
-                Behavior on scale { NumberAnimation { duration: Tema.rapida } }
+                Behavior on scale { NumberAnimation { duration: Tema.hover } }
 
                 Image {
                     anchors.fill: parent

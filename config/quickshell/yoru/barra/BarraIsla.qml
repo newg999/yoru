@@ -443,7 +443,7 @@ PanelWindow {
                     : botonRaton.containsMouse ? (boton.peligro ? Tema.conAlfa(Tema.rojo, 0.22) : Tema.cajaHover)
                     : Tema.caja
                 scale: botonRaton.pressed ? 0.92 : 1
-                Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                Behavior on color { ColorAnimation { duration: Tema.hover } }
                 Behavior on scale { NumberAnimation { duration: Tema.rapida; easing.type: Easing.OutCubic } }
                 Texto {
                     visible: boton.imagen === ""

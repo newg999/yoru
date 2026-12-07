@@ -112,7 +112,7 @@ Column {
             height: 34
             radius: Tema.esquina(8)
             color: puesto ? Tema.activo : filaRaton.containsMouse ? Tema.cajaHover : "transparent"
-            Behavior on color { ColorAnimation { duration: Tema.rapida } }
+            Behavior on color { ColorAnimation { duration: Tema.hover } }
 
             Texto {
                 anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }

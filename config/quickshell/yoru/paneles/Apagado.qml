@@ -312,8 +312,8 @@ PanelWindow {
                             color: opcion.elegida ? Qt.alpha(opcion.tono, 0.16) : Tema.sombra(0.4)
                             border.width: 1
                             border.color: opcion.elegida ? Qt.alpha(opcion.tono, 0.6) : Tema.claro(0.14)
-                            Behavior on color { ColorAnimation { duration: Tema.rapida } }
-                            Behavior on border.color { ColorAnimation { duration: Tema.rapida } }
+                            Behavior on color { ColorAnimation { duration: Tema.hover } }
+                            Behavior on border.color { ColorAnimation { duration: Tema.hover } }
                         }
                         // Brillo alrededor de la elegida
                         RectangularShadow {
@@ -351,7 +351,7 @@ PanelWindow {
                             font.pixelSize: 30
                             font.bold: false
                             color: opcion.elegida ? opcion.tono : Tema.texto
-                            Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                            Behavior on color { ColorAnimation { duration: Tema.hover } }
                         }
                         MouseArea {
                             anchors.fill: parent

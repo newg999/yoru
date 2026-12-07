@@ -190,7 +190,7 @@ Column {
                     anchors.centerIn: parent
                     width: 38; height: 22; radius: 11
                     color: fila.seleccionada ? Tema.blanco : Tema.claro(0.15)
-                    Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                    Behavior on color { ColorAnimation { duration: Tema.hover } }
 
                     Rectangle {
                         width: 16; height: 16; radius: 8

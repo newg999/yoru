@@ -79,7 +79,7 @@ Panel {
                 font.pixelSize: 20
                 color: atrasRaton.containsMouse ? Tema.blanco : Tema.texto
                 scale: atrasRaton.pressed ? 0.85 : atrasRaton.containsMouse ? 1.12 : 1
-                Behavior on scale { NumberAnimation { duration: 200; easing.type: Easing.OutBack } }
+                Behavior on scale { NumberAnimation { duration: Tema.muelle; easing.type: Easing.OutBack } }
                 MouseArea {
                     id: atrasRaton
                     anchors.fill: parent
@@ -151,7 +151,7 @@ Panel {
                         radius: Tema.esquina(10)
                         color: raton.containsMouse && entrada.modelData.enabled ? Tema.cajaHover : "transparent"
                         opacity: entrada.modelData.enabled ? 1 : 0.4
-                        Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                        Behavior on color { ColorAnimation { duration: Tema.hover } }
 
                         // Marca de casilla u opción (o el hueco, para alinear)
                         readonly property bool conMarca: entrada.modelData.buttonType !== QsMenuButtonType.None

@@ -107,8 +107,8 @@ Item {
         font.pixelSize: 17
         color: icRaton.containsMouse ? pagina.acento : Tema.gris
         scale: icRaton.pressed ? 0.85 : icRaton.containsMouse ? 1.12 : 1
-        Behavior on scale { NumberAnimation { duration: Tema.normal; easing.type: Easing.OutBack } }
-        Behavior on color { ColorAnimation { duration: Tema.rapida } }
+        Behavior on scale { NumberAnimation { duration: Tema.muelle; easing.type: Easing.OutBack } }
+        Behavior on color { ColorAnimation { duration: Tema.hover } }
         MouseArea { id: icRaton; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: ic.clic() }
     }
     // Interruptor como los del panel de red del dock
@@ -131,7 +131,7 @@ Item {
         opacity: hay ? 1 : 0.35
         scale: teclaRaton.pressed ? 0.95 : 1
         Behavior on scale { NumberAnimation { duration: Tema.rapida; easing.type: Easing.OutBack } }
-        Behavior on color { ColorAnimation { duration: Tema.normal } }
+        Behavior on color { ColorAnimation { duration: Tema.hover } }
         MouseArea {
             id: teclaRaton
             anchors.fill: parent
@@ -190,7 +190,7 @@ Item {
             font.pixelSize: 16
             color: flechaRaton.containsMouse ? Tema.blanco : Tema.gris
             scale: flechaRaton.pressed ? 0.88 : flechaRaton.containsMouse ? 1.1 : 1
-            Behavior on scale { NumberAnimation { duration: Tema.rapida; easing.type: Easing.OutBack } }
+            Behavior on scale { NumberAnimation { duration: Tema.muelle; easing.type: Easing.OutBack } }
             MouseArea {
                 id: flechaRaton
                 anchors.fill: parent
@@ -533,8 +533,8 @@ Item {
                         border.width: 1
                         border.color: boton.armado ? Tema.rojo : botonRaton.containsMouse ? pagina.tinte(0.4) : Tema.claro(0.08)
                         scale: botonRaton.pressed ? 0.92 : botonRaton.containsMouse ? 1.06 : 1
-                        Behavior on scale { NumberAnimation { duration: Tema.rapida; easing.type: Easing.OutBack } }
-                        Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                        Behavior on scale { NumberAnimation { duration: Tema.muelle; easing.type: Easing.OutBack } }
+                        Behavior on color { ColorAnimation { duration: Tema.hover } }
                         Texto {
                             anchors.centerIn: parent
                             text: boton.modelData.icono
@@ -610,7 +610,7 @@ Item {
                         height: 44
                         radius: Tema.esquina(12)
                         color: avisoRaton.containsMouse ? Tema.cajaHover : "transparent"
-                        Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                        Behavior on color { ColorAnimation { duration: Tema.hover } }
                         Rectangle {
                             id: letra
                             anchors { left: parent.left; leftMargin: 6; verticalCenter: parent.verticalCenter }

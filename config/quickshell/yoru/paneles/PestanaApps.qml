@@ -122,7 +122,7 @@ Item {
                 height: 38
                 radius: Tema.esquina(10)
                 color: esta ? Tema.activo : zonaFila.containsMouse ? Tema.cajaHover : "transparent"
-                Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                Behavior on color { ColorAnimation { duration: Tema.hover } }
 
                 Texto {
                     id: glifo
@@ -241,7 +241,7 @@ Item {
                 height: 44
                 radius: Tema.esquina(10)
                 color: puesta ? Tema.activo : zonaOpcion.containsMouse ? Tema.cajaHover : "transparent"
-                Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                Behavior on color { ColorAnimation { duration: Tema.hover } }
 
                 IconImage {
                     id: iconoOpcion

@@ -101,7 +101,7 @@ Item {
         color: deslizador.apagado ? Tema.gris : Tema.blanco
         anchors.verticalCenter: parent.verticalCenter
         x: deslizador.mostrado * (deslizador.width - width)
-        Behavior on width { NumberAnimation { duration: Tema.rapida } }
+        Behavior on width { NumberAnimation { duration: Tema.hover } }
         Behavior on x {
             enabled: !deslizador.arrastrando
             NumberAnimation { duration: Tema.rapida; easing.type: Easing.OutCubic }

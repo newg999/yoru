@@ -42,7 +42,7 @@ Rectangle {
     color: encima.hovered ? Tema.cajaHover : Tema.caja
     border.width: 1
     border.color: urgente ? Tema.rojo : Tema.claro(0.08)
-    Behavior on color { ColorAnimation { duration: Tema.rapida } }
+    Behavior on color { ColorAnimation { duration: Tema.hover } }
 
     // Encima de la tarjeta o de sus botones (para que el aviso no se vaya)
     HoverHandler { id: encima }
@@ -123,7 +123,7 @@ Rectangle {
                 font.bold: false
                 color: Tema.gris
                 opacity: encima.hovered ? 0 : 1
-                Behavior on opacity { NumberAnimation { duration: Tema.rapida } }
+                Behavior on opacity { NumberAnimation { duration: Tema.hover } }
             }
             BotonIcono {
                 id: cerrar
@@ -133,7 +133,7 @@ Rectangle {
                 colorIcono: Tema.texto
                 opacity: encima.hovered ? 1 : 0
                 visible: opacity > 0
-                Behavior on opacity { NumberAnimation { duration: Tema.rapida } }
+                Behavior on opacity { NumberAnimation { duration: Tema.hover } }
                 onClic: Notificaciones.descartar(tarjeta.entrada)
             }
         }
@@ -188,7 +188,7 @@ Rectangle {
                         height: 28
                         radius: Tema.esquina(8)
                         color: sobre.containsMouse ? Tema.claro(0.16) : Tema.claro(0.08)
-                        Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                        Behavior on color { ColorAnimation { duration: Tema.hover } }
 
                         Texto {
                             id: etiqueta

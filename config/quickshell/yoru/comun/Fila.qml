@@ -23,7 +23,7 @@ Rectangle {
     implicitHeight: detalle !== "" ? 48 : 40
     radius: Tema.esquina(10)
     color: !seleccionada && raton.containsMouse ? Tema.cajaHover : "transparent"
-    Behavior on color { ColorAnimation { duration: Tema.rapida } }
+    Behavior on color { ColorAnimation { duration: Tema.hover } }
 
     Seleccion { activa: fila.seleccionada; radio: fila.radius }
 

@@ -95,7 +95,7 @@ Item {
                 font.pixelSize: 20
                 color: atrasRaton.containsMouse ? panel.acento : Tema.texto
                 scale: atrasRaton.pressed ? 0.85 : atrasRaton.containsMouse ? 1.12 : 1
-                Behavior on scale { NumberAnimation { duration: Tema.normal; easing.type: Easing.OutBack } }
+                Behavior on scale { NumberAnimation { duration: Tema.muelle; easing.type: Easing.OutBack } }
                 MouseArea { id: atrasRaton; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Paneles.cerrar() }
             }
             Texto {

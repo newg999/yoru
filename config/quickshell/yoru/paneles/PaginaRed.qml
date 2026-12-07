@@ -199,8 +199,8 @@ Item {
             font.pixelSize: ic.tam
             color: icRaton.containsMouse || ic.girando ? pagina.acento : ic.color
             scale: icRaton.pressed ? 0.85 : icRaton.containsMouse ? 1.12 : 1
-            Behavior on color { ColorAnimation { duration: Tema.rapida } }
-            Behavior on scale { NumberAnimation { duration: Tema.normal; easing.type: Easing.OutBack } }
+            Behavior on color { ColorAnimation { duration: Tema.hover } }
+            Behavior on scale { NumberAnimation { duration: Tema.muelle; easing.type: Easing.OutBack } }
             RotationAnimation on rotation { running: ic.girando; from: 0; to: 360; duration: 900; loops: Animation.Infinite }
         }
         Connections {
@@ -275,7 +275,7 @@ Item {
                 : bt && tarjetaRaton.containsMouse ? Tema.cajaHover : Tema.caja
             border.width: 1
             border.color: online ? pagina.tinte(0.35) : Tema.claro(0.08)
-            Behavior on color { ColorAnimation { duration: Tema.normal } }
+            Behavior on color { ColorAnimation { duration: Tema.hover } }
             opacity: Math.min(1, pagina.entrada * 2)
             transform: Translate { y: -(1 - pagina.entrada) * 16 }
 
@@ -416,7 +416,7 @@ Item {
                     opacity: modelData.hay ? 1 : 0.35
                     scale: teclaRaton.pressed ? 0.95 : 1
                     Behavior on scale { NumberAnimation { duration: Tema.rapida; easing.type: Easing.OutBack } }
-                    Behavior on color { ColorAnimation { duration: Tema.normal } }
+                    Behavior on color { ColorAnimation { duration: Tema.hover } }
 
                     function alternar() {
                         switch (modelData.nombre) {
@@ -487,14 +487,14 @@ Item {
                         width: 18; height: 18; radius: 6
                         color: "transparent"
                         scale: flechaRaton.pressed ? 0.88 : flechaRaton.containsMouse ? 1.1 : 1
-                        Behavior on scale { NumberAnimation { duration: Tema.rapida; easing.type: Easing.OutBack } }
+                        Behavior on scale { NumberAnimation { duration: Tema.muelle; easing.type: Easing.OutBack } }
                         Texto {
                             anchors.centerIn: parent
                             text: "󰅂"
                             font.pixelSize: 16
                             color: tecla.elegida ? pagina.acento : flechaRaton.containsMouse ? Tema.blanco : Tema.gris
                             rotation: tecla.elegida ? 90 : 0
-                            Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                            Behavior on color { ColorAnimation { duration: Tema.hover } }
                             Behavior on rotation { NumberAnimation { duration: Tema.normal; easing.type: Easing.OutBack } }
                         }
                         MouseArea {
@@ -643,7 +643,7 @@ Item {
                     color: fila.enUso ? pagina.tinte(0.14) : filaHover.hovered || fila.escribiendo ? Tema.caja : "transparent"
                     border.width: fila.escribiendo ? 1 : 0
                     border.color: pagina.tinte(0.4)
-                    Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                    Behavior on color { ColorAnimation { duration: Tema.hover } }
                 }
                 // La rayita de la que está en uso
                 Rectangle {
@@ -749,7 +749,7 @@ Item {
                         height: 24
                         radius: Tema.esquina(8)
                         color: descRaton.containsMouse ? Tema.cajaHover : Tema.sombra(0.6)
-                        Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                        Behavior on color { ColorAnimation { duration: Tema.hover } }
                         scale: descRaton.pressed ? 0.94 : 1
                         Behavior on scale { NumberAnimation { duration: Tema.rapida; easing.type: Easing.OutBack } }
                         Texto {
@@ -872,7 +872,7 @@ Item {
                     anchors.fill: parent
                     radius: Tema.esquina(14)
                     color: aparato.d.connected ? pagina.tinte(0.14) : aparatoHover.hovered ? Tema.caja : "transparent"
-                    Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                    Behavior on color { ColorAnimation { duration: Tema.hover } }
                 }
                 Rectangle {
                     x: 0; y: 15
@@ -975,7 +975,7 @@ Item {
                         height: 24
                         radius: Tema.esquina(8)
                         color: descBtRaton.containsMouse ? Tema.conAlfa(Tema.rojo, 0.25) : Tema.sombra(0.6)
-                        Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                        Behavior on color { ColorAnimation { duration: Tema.hover } }
                         Texto {
                             id: textoDescBt
                             anchors.centerIn: parent

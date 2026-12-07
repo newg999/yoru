@@ -807,7 +807,7 @@ Scope {
                     color: raton.containsMouse || raton.drag.active ? Tema.claro(0.08) : "transparent"
                     border.width: 2
                     border.color: raton.drag.active ? Tema.blanco : Tema.claro(0.45)
-                    Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                    Behavior on color { ColorAnimation { duration: Tema.hover } }
                 }
                 // (el nombre, solo en el que tiene el ratón: si no, se pisaban)
                 Rectangle {

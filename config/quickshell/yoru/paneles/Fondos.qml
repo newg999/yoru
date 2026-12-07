@@ -427,7 +427,7 @@ PanelWindow {
                             color: "transparent"
                             border.width: tarjeta.elegida ? 3 : 1
                             border.color: tarjeta.marcada ? Tema.rojo : tarjeta.elegida ? Tema.blanco : Tema.claro(0.12)
-                            Behavior on border.color { ColorAnimation { duration: Tema.rapida } }
+                            Behavior on border.color { ColorAnimation { duration: Tema.hover } }
                         }
                     }
                 }
@@ -451,13 +451,13 @@ PanelWindow {
                 Rectangle {
                     visible: tarjeta.elegida
                     opacity: encima.hovered || tarjeta.marcada ? 1 : 0.8
-                    Behavior on opacity { NumberAnimation { duration: Tema.rapida } }
+                    Behavior on opacity { NumberAnimation { duration: Tema.hover } }
                     anchors { right: parent.right; top: parent.top; topMargin: 12; rightMargin: 12 - tarjeta.sesgo * 0.85 }
                     width: 32; height: 32; radius: 16
                     color: tarjeta.marcada || papelera.containsMouse ? Tema.rojo : Tema.sombra(0.7)
                     border.width: 1
                     border.color: Tema.claro(0.15)
-                    Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                    Behavior on color { ColorAnimation { duration: Tema.hover } }
                     Texto {
                         anchors.centerIn: parent
                         text: "󰩹"
@@ -653,7 +653,7 @@ PanelWindow {
                         border.width: 1
                         border.color: peligro ? Tema.rojo : botonRaton.containsMouse ? Tema.claro(0.4) : Tema.claro(0.15)
                         scale: botonRaton.pressed ? 0.96 : 1
-                        Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                        Behavior on color { ColorAnimation { duration: Tema.hover } }
                         Behavior on scale { NumberAnimation { duration: Tema.rapida } }
 
                         Row {

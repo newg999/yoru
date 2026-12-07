@@ -72,7 +72,7 @@ ClippingRectangle {
         : comoDock ? "transparent"
         : activa ? (hover && pulsable ? Qt.lighter(Tema.blanco, 1.1) : Tema.blanco)
         : hover && pulsable ? Tema.claro(0.14) : Tema.claro(0.07)
-    Behavior on color { ColorAnimation { duration: Tema.normal; easing.type: Easing.OutCubic } }
+    Behavior on color { ColorAnimation { duration: Tema.hover; easing.type: Easing.OutCubic } }
 
     // Como en el dock: al pulsar se encoge y vuelve con rebote; con el ratón
     // encima, crece un poco. Y al aparecer (wifi que se conecta, bluetooth
@@ -88,7 +88,7 @@ ClippingRectangle {
         NumberAnimation {
             // Al pulsar, rápido; al soltar o con el ratón encima, un muelle
             // suave (sin botes marcados)
-            duration: raton.pressed ? Tema.rapida : Tema.rebote * 0.75
+            duration: raton.pressed ? Tema.rapida : Tema.muelle
             easing.type: raton.pressed ? Easing.OutCubic : Easing.OutBack
             easing.overshoot: 1.3
         }

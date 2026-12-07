@@ -18,7 +18,7 @@ Rectangle {
     implicitHeight: detalle !== "" ? 48 : 40
     radius: Tema.esquina(10)
     color: raton.containsMouse ? Tema.cajaHover : "transparent"
-    Behavior on color { ColorAnimation { duration: Tema.rapida } }
+    Behavior on color { ColorAnimation { duration: Tema.hover } }
 
     Column {
         anchors {
@@ -49,7 +49,7 @@ Rectangle {
         anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
         width: 38; height: 22; radius: 11
         color: fila.activo ? Tema.claro(0.90) : Tema.claro(0.15)
-        Behavior on color { ColorAnimation { duration: Tema.rapida } }
+        Behavior on color { ColorAnimation { duration: Tema.hover } }
 
         Rectangle {
             width: 16; height: 16; radius: 8

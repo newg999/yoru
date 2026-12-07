@@ -190,7 +190,7 @@ Column {
                 height: 54
                 radius: Tema.esquina(12)
                 color: accesoRaton.containsMouse ? Tema.cajaHover : Tema.caja
-                Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                Behavior on color { ColorAnimation { duration: Tema.hover } }
                 Column {
                     anchors.centerIn: parent
                     spacing: 3

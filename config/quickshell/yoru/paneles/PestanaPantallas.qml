@@ -268,7 +268,7 @@ Column {
                 Behavior on y { enabled: !raton.pressed; NumberAnimation { duration: Tema.normal; easing.type: Easing.OutCubic } }
                 Behavior on width { NumberAnimation { duration: Tema.normal; easing.type: Easing.OutCubic } }
                 Behavior on height { NumberAnimation { duration: Tema.normal; easing.type: Easing.OutCubic } }
-                Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                Behavior on color { ColorAnimation { duration: Tema.hover } }
 
                 Column {
                     anchors.centerIn: parent

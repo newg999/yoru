@@ -34,7 +34,7 @@ Column {
                 height: 62
                 radius: Tema.esquina(12)
                 color: medidorRaton.containsMouse ? Tema.cajaHover : Tema.caja
-                Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                Behavior on color { ColorAnimation { duration: Tema.hover } }
 
                 Texto {
                     anchors { left: parent.left; leftMargin: 12; top: parent.top; topMargin: 10 }
@@ -78,7 +78,7 @@ Column {
         height: 54
         radius: Tema.esquina(12)
         color: climaRaton.containsMouse ? Tema.cajaHover : Tema.caja
-        Behavior on color { ColorAnimation { duration: Tema.rapida } }
+        Behavior on color { ColorAnimation { duration: Tema.hover } }
 
         Row {
             anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter }
@@ -142,7 +142,7 @@ Column {
         height: 40
         radius: Tema.esquina(12)
         color: filaRaton.containsMouse ? Tema.cajaHover : Tema.caja
-        Behavior on color { ColorAnimation { duration: Tema.rapida } }
+        Behavior on color { ColorAnimation { duration: Tema.hover } }
         Row {
             anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter }
             spacing: 10

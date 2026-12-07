@@ -24,7 +24,7 @@ Item {
         color: "transparent"
         border.width: 1.4
         border.color: pila.color
-        Behavior on border.color { ColorAnimation { duration: Tema.rapida } }
+        Behavior on border.color { ColorAnimation { duration: Tema.hover } }
         Rectangle {
             x: 2.6
             y: 2.6

@@ -32,7 +32,7 @@ Row {
             color: elegido ? Tema.seleccion : raton.containsMouse ? Tema.cajaHover : Tema.caja
             border.width: 1
             border.color: elegido ? Tema.seleccionBorde : "transparent"
-            Behavior on color { ColorAnimation { duration: Tema.rapida } }
+            Behavior on color { ColorAnimation { duration: Tema.hover } }
 
             Row {
                 anchors.centerIn: parent

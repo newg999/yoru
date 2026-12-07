@@ -39,8 +39,8 @@ Isla {
                 Behavior on width { NumberAnimation { duration: Tema.rebote * 1.1; easing.type: Easing.OutQuint } }
                 Behavior on height { NumberAnimation { duration: Tema.rebote * 1.1; easing.type: Easing.OutQuint } }
                 scale: raton.pressed ? 0.88 : 1
-                Behavior on scale { NumberAnimation { duration: raton.pressed ? Tema.rapida : Tema.rebote * 0.75; easing.type: raton.pressed ? Easing.OutCubic : Easing.OutBack; easing.overshoot: 1.3 } }
-                Behavior on color { ColorAnimation { duration: Tema.normal; easing.type: Easing.OutCubic } }
+                Behavior on scale { NumberAnimation { duration: raton.pressed ? Tema.rapida : Tema.muelle; easing.type: raton.pressed ? Easing.OutCubic : Easing.OutBack; easing.overshoot: 1.3 } }
+                Behavior on color { ColorAnimation { duration: Tema.hover; easing.type: Easing.OutCubic } }
             }
 
             MouseArea {

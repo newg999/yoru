@@ -212,7 +212,7 @@ Item {
                     height: arrastre.containsMouse || arrastre.pressed ? 6 : 4
                     radius: height / 2
                     color: Tema.claro(0.12)
-                    Behavior on height { NumberAnimation { duration: Tema.rapida } }
+                    Behavior on height { NumberAnimation { duration: Tema.hover } }
                     Rectangle {
                         width: parent.width * pista.fraccion
                         height: parent.height
@@ -269,7 +269,7 @@ Item {
                         : mandoRaton.containsMouse ? Tema.cajaHover : "transparent"
                     scale: mandoRaton.pressed ? 0.9 : 1
                     Behavior on scale { NumberAnimation { duration: Tema.rapida; easing.type: Easing.OutBack } }
-                    Behavior on color { ColorAnimation { duration: Tema.rapida } }
+                    Behavior on color { ColorAnimation { duration: Tema.hover } }
                     Texto {
                         anchors.centerIn: parent
                         text: mando.modelData.icono
