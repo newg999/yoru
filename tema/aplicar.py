@@ -252,6 +252,7 @@ def aplicar_kde(p):
     lugares_kde()
     aplicar_kvantum(p)
     iconos_acento(p)
+    tema_strata(p)
     # Las apps de KDE abiertas cambian al momento (0 = la paleta, 1 = la letra)
     for cambio in ("0", "1"):
         subprocess.run(["dbus-send", "--session", "--type=signal", "/KGlobalSettings",
@@ -397,6 +398,30 @@ def lugares_kde():
         nuevo = re.sub(rf"<GroupState-{grupo}-IsHidden>false<", f"<GroupState-{grupo}-IsHidden>true<", nuevo)
     if nuevo != texto:
         xbel.write_text(nuevo)
+
+
+def tema_strata(p):
+    """El tema «Yoru» de Strata (gestor de archivos). Se elige una vez en sus
+    ajustes › Apariencia; vigila el archivo y cambia en vivo con el tema"""
+    carpeta = CONFIG / "strata" / "themes"
+    if not carpeta.parent.exists():     # (sin Strata, nada)
+        return
+    carpeta.mkdir(exist_ok=True)
+    colores = {
+        "name": "Yoru",
+        "background": p["velo"],
+        "surface": p["fondo"],
+        "text": p["texto"],
+        "accent": p["acento"],
+        "danger": p["rojo"],
+        "muted": p["fondo2"],
+        "highlight": mezcla(p["fondo"], p["acento"], 0.3),
+        "border": p["fondo2"],
+        "dim_text": p["gris"],
+    }
+    temporal = carpeta / "yoru.tmp"
+    temporal.write_text("".join(f'{clave} = "{valor}"\n' for clave, valor in colores.items()))
+    temporal.replace(carpeta / "yoru.toml")
 
 
 def iconos_acento(p):

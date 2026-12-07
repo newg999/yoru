@@ -13,7 +13,7 @@ import Quickshell.Io
 Singleton {
     id: favoritos
 
-    readonly property var porDefecto: ["brave-browser", "kitty", "org.kde.dolphin"]
+    readonly property var porDefecto: ["brave-browser", "kitty", "io.github.lgse.Strata"]
     property var ids: []
 
     function contiene(id) {

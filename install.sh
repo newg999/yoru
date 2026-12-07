@@ -181,6 +181,20 @@ repo_quickshell() {
     fi
 }
 
+# Strata (el gestor de archivos) viene del COPR de sus autores
+repo_strata() {
+    paso "Repositorio de Strata (COPR)"
+    if dnf repolist 2>/dev/null | grep -q "lgse:strata"; then
+        ok "Ya estaba añadido"
+        return
+    fi
+    if sudo dnf copr enable -y @lgse/strata >/dev/null 2>&1; then
+        ok "Añadido"
+    else
+        aviso "No se pudo añadir. Las carpetas se abrirán con Dolphin."
+    fi
+}
+
 # Flathub completo: Fedora trae una versión filtrada con solo unas pocas apps
 repo_flathub() {
     paso "Flathub (apps para la tienda)"
@@ -1010,11 +1024,15 @@ apps_predeterminadas() {
         application/vnd.ms-excel.sheet.macroEnabled.12 \
         application/vnd.ms-excel.sheet.binary.macroEnabled.12 \
         application/vnd.oasis.opendocument.spreadsheet text/csv text/tab-separated-values
-    # Carpetas → Dolphin (con el aspecto de Yoru: config/dolphinrc). Mod+E,
-    # «Mostrar en la carpeta» y lo demás siguen a este (archivos.sh)
-    [[ -f /usr/share/applications/org.kde.dolphin.desktop ]] \
-        && xdg-mime default org.kde.dolphin.desktop inode/directory 2>/dev/null \
-        && ok "Carpetas → Dolphin"
+    # Carpetas → Strata (su tema «Yoru» lo hace tema/aplicar.py); si no está,
+    # Dolphin. Mod+E, «Mostrar en la carpeta» y lo demás siguen a este (archivos.sh)
+    if [[ -f /usr/share/applications/io.github.lgse.Strata.desktop ]]; then
+        xdg-mime default io.github.lgse.Strata.desktop inode/directory 2>/dev/null \
+            && ok "Carpetas → Strata"
+    elif [[ -f /usr/share/applications/org.kde.dolphin.desktop ]]; then
+        xdg-mime default org.kde.dolphin.desktop inode/directory 2>/dev/null \
+            && ok "Carpetas → Dolphin"
+    fi
     # Imágenes → swayimg y vídeos → mpv (con uosc), los dos con los colores
     # de Yoru y en una sola ventana: a través de «yoru abrir»
     # (system/applications/yoru-imagenes.desktop y yoru-videos.desktop)
@@ -1356,6 +1374,7 @@ case "${1:-}" in
         actualizar_sistema
         repo_brave
         repo_quickshell
+        repo_strata
         instalar_paquetes
         codecs_completos
         satellite_sin_082
