@@ -6,7 +6,8 @@
 #  Una ventana GTK4 con un mpv detrás (hablan por su socket IPC). Cómo se
 #  comporta (contrato acordado con el usuario el 2026-11-19):
 #    · Una sola ventana. Abrir canciones con la app abierta no abre otra: se
-#      las pasa a la que ya está (GApplication por D-Bus) y la trae delante.
+#      las pasa a la que ya está (GApplication por D-Bus) y la trae delante,
+#      al escritorio donde se está (no te lleva al suyo).
 #    · Abrir canciones = sustituir la lista y sonar al momento. Si llegan
 #      varias tandas casi a la vez (< 0,25 s, hay gestores que mandan una por
 #      archivo), se juntan en la misma lista.
@@ -2052,6 +2053,32 @@ class Ventana(Gtk.ApplicationWindow):
         return False
 
 
+def niri(peticion):
+    """Una petición al IPC de niri; su respuesta, o None si no hay niri"""
+    try:
+        with socket.socket(socket.AF_UNIX) as s:
+            s.settimeout(0.5)
+            s.connect(os.environ["NIRI_SOCKET"])
+            s.sendall(json.dumps(peticion).encode() + b"\n")
+            with s.makefile() as f:
+                return json.loads(f.readline()).get("Ok")
+    except (KeyError, OSError, ValueError, AttributeError):
+        return None
+
+
+def traer_al_escritorio():
+    """Si la ventana está en otro escritorio, la trae al que se está mirando:
+    present() a secas haría que niri saltara al de ella"""
+    ventanas = (niri("Windows") or {}).get("Windows", [])
+    escritorios = (niri("Workspaces") or {}).get("Workspaces", [])
+    aqui = next((e["id"] for e in escritorios if e["is_focused"]), None)
+    mia = next((v for v in ventanas if v["pid"] == os.getpid() and v["app_id"] == APP_ID), None)
+    if aqui is None or mia is None or mia["workspace_id"] == aqui:
+        return
+    niri({"Action": {"MoveWindowToWorkspace": {
+        "window_id": mia["id"], "reference": {"Id": aqui}, "focus": False}}})
+
+
 # ------------------------------------------------------------------------ app
 class Nocturno(Gtk.Application):
     def __init__(self):
@@ -2111,6 +2138,7 @@ class Nocturno(Gtk.Application):
         else:
             v.sustituir(rutas)
         self.ultima_tanda = ahora
+        traer_al_escritorio()
         v.present()
 
     def _al_cerrar(self, v):
