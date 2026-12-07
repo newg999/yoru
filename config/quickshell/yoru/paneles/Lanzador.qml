@@ -536,7 +536,7 @@ Panel {
                                 width: opcionesApagar.width
                                 icono: modelData.icono
                                 titulo: modelData.titulo
-                                onClic: Sesion.elegir(modelData)
+                                onClic: Sesion.pedir(modelData, Paneles.pantalla)
                             }
                         }
                     }

@@ -729,18 +729,24 @@ Panel {
                         fuerte: true
                         onClic: panel.abrir(fila.modelData)
                     }
-                    // Desinstalar pide un segundo clic
                     Pastilla {
-                        visible: fila.estado === "" && fila.modelData.instalada
+                        visible: fila.estado === "" && fila.modelData.instalada && !fila.confirmando
                         icono: "󰆴"
-                        texto: fila.confirmando ? "¿Seguro? Desinstalar" : ""
-                        peligro: fila.confirmando
-                        onClic: {
-                            if (fila.confirmando)
-                                panel.hacer(fila.modelData, "desinstalar");
-                            else
-                                panel.confirmar = panel.clave(fila.modelData);
-                        }
+                        onClic: panel.confirmar = panel.clave(fila.modelData)
+                    }
+                    // Desinstalar se confirma: Cancelar queda donde estaba la
+                    // papelera, así un doble clic no desinstala nada
+                    Pastilla {
+                        visible: fila.estado === "" && fila.modelData.instalada && fila.confirmando
+                        icono: "󰆴"
+                        texto: "Desinstalar"
+                        peligro: true
+                        onClic: panel.hacer(fila.modelData, "desinstalar")
+                    }
+                    Pastilla {
+                        visible: fila.estado === "" && fila.modelData.instalada && fila.confirmando
+                        texto: "Cancelar"
+                        onClic: panel.confirmar = ""
                     }
                 }
             }

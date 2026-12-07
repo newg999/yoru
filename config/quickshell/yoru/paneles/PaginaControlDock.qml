@@ -11,7 +11,7 @@
 //    │ 󰍬 ━━━━━━━━━━━━━━━━━━○  100%           │
 //    │ 󰃠 ━━━━━━━━━━━━━━━━━━○  100%           │
 //    └──────────────────────────────────────┘
-//    ENERGÍA     [󰌾] [󰤄] [󰍃] [󰜉] [󰐥]          los peligrosos: otra vez para confirmar
+//    ENERGÍA     [󰌾] [󰤄] [󰍃] [󰜉] [󰐥]          los peligrosos: menú de apagado, con cuenta atrás
 //
 //  Con las islas, lo que ya tiene su icono arriba (en la isla convertida en
 //  panel) no se repite aquí: ni Wi-Fi ni Bluetooth, ni la › del sonido, ni
@@ -52,7 +52,7 @@ Item {
         else
             Paneles.abrirPagina(pantalla, panel, "derecha", null, true);
     }
-    onActivaChanged: if (!activa) { armado = -1; desplegada = ""; }
+    onActivaChanged: if (!activa) desplegada = ""
 
     readonly property color acento: Tema.blanco
     function tinte(a) { return Tema.conAlfa(acento, a); }
@@ -68,20 +68,6 @@ Item {
     function encendido(seg) {
         const min = Math.floor(seg / 60), h = Math.floor(min / 60), d = Math.floor(h / 24);
         return d > 0 ? d + " d " + (h % 24) + " h" : h > 0 ? h + " h " + (min % 60) + " min" : min + " min";
-    }
-
-    // Apagar y compañía: los peligrosos, dos veces (el primero los «arma»)
-    property int armado: -1
-    Timer { id: desarmar; interval: 3000; onTriggered: pagina.armado = -1 }
-    function sesion(i) {
-        const o = Sesion.opciones[i];
-        if (o.peligrosa && armado !== i) {
-            armado = i;
-            desarmar.restart();
-            return;
-        }
-        armado = -1;
-        Sesion.elegir(o);
     }
 
     implicitHeight: columna.implicitHeight
@@ -506,8 +492,7 @@ Item {
         // ------------------------------------------------------ Energía
         Titulo {
             visible: !pagina.conRedes
-            text: pagina.armado >= 0 ? "¿SEGURO? PULSA OTRA VEZ" : "ENERGÍA"
-            color: pagina.armado >= 0 ? Tema.rojo : Tema.gris
+            text: "ENERGÍA"
         }
         Row {
             id: energia
@@ -520,18 +505,16 @@ Item {
                     id: boton
                     required property var modelData
                     required property int index
-                    readonly property bool armado: pagina.armado === index
                     readonly property bool ultimo: index === Sesion.opciones.length - 1
                     spacing: 6
                     Rectangle {
                         width: (energia.width - 4 * energia.spacing) / 5
                         height: 52
                         radius: Tema.esquina(17)
-                        color: boton.armado ? Tema.conAlfa(Tema.rojo, 0.3)
-                            : boton.ultimo ? Tema.conAlfa(Tema.rojo, botonRaton.containsMouse ? 0.22 : 0.12)
+                        color: boton.ultimo ? Tema.conAlfa(Tema.rojo, botonRaton.containsMouse ? 0.22 : 0.12)
                             : botonRaton.containsMouse ? Tema.cajaHover : Tema.caja
                         border.width: 1
-                        border.color: boton.armado ? Tema.rojo : botonRaton.containsMouse ? pagina.tinte(0.4) : Tema.claro(0.08)
+                        border.color: botonRaton.containsMouse ? pagina.tinte(0.4) : Tema.claro(0.08)
                         scale: botonRaton.pressed ? 0.92 : botonRaton.containsMouse ? 1.06 : 1
                         Behavior on scale { NumberAnimation { duration: Tema.muelle; easing.type: Easing.OutBack } }
                         Behavior on color { ColorAnimation { duration: Tema.hover } }
@@ -539,22 +522,22 @@ Item {
                             anchors.centerIn: parent
                             text: boton.modelData.icono
                             font.pixelSize: 20
-                            color: boton.armado || boton.ultimo ? Tema.rojo : Tema.texto
+                            color: boton.ultimo ? Tema.rojo : Tema.texto
                         }
                         MouseArea {
                             id: botonRaton
                             anchors.fill: parent
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
-                            onClicked: pagina.sesion(boton.index)
+                            onClicked: Sesion.pedir(boton.modelData, pagina.pantalla)
                         }
                     }
                     Texto {
                         anchors.horizontalCenter: parent.horizontalCenter
-                        text: boton.armado ? "¿Seguro?" : boton.modelData.titulo.replace("Cerrar sesión", "Salir")
+                        text: boton.modelData.titulo.replace("Cerrar sesión", "Salir")
                         font.bold: false
                         font.pixelSize: 10
-                        color: boton.armado ? Tema.rojo : Tema.gris
+                        color: Tema.gris
                     }
                 }
             }

@@ -8,7 +8,7 @@ Rectangle {
     property string ayuda: ""            // (reservado para un tooltip)
     property color colorIcono: Tema.texto
     property bool girando: false         // p. ej. mientras busca redes
-    property bool alerta: false          // en rojo (p. ej. «pulsa otra vez para apagar»)
+    property bool alerta: false          // en rojo (p. ej. al borrar una nota)
     signal clic()
 
     implicitWidth: 30

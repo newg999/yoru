@@ -80,11 +80,14 @@ PanelWindow {
             elegida = 0;
             Sesion.leerEncendido();
             teclas.forceActiveFocus();
-            // Desde el menú de la isla: esa opción, ya en marcha
+            // Desde otro panel (Sesion.pedir): esa opción, ya en marcha. Sin
+            // animaciones no hay cuenta atrás: solo se deja elegida
             const pedida = opciones.find(o => o.titulo === Paneles.sesionElegida);
             Paneles.sesionElegida = "";
-            if (pedida)
+            if (pedida && Ajustes.animaciones)
                 elegir(pedida);
+            else if (pedida)
+                elegida = opciones.indexOf(pedida);
         }
     }
 

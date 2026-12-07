@@ -75,24 +75,19 @@ PanelWindow {
     property int volverA: -1         // tras borrar, dónde seguir
     readonly property var elegido: fondos[carrusel.currentIndex] ?? null
 
-    // Borrar: la primera vez (Supr o la papelera) lo pide; la segunda, a la papelera
+    // Borrar: la primera vez (Supr o Borrar) pregunta; la segunda (Supr o
+    // «Mover a la papelera»), lo hace. Cancelar, Esc o pasar a otro: no
     property string aBorrar: ""
     function borrar(fondo) {
         if (!fondo || borrador.running)
             return;
         if (aBorrar !== fondo.ruta) {
             aBorrar = fondo.ruta;
-            olvidarBorrar.restart();
             return;
         }
         aBorrar = "";
         borrador.command = [Quickshell.shellPath("scripts/wallhaven.py"), "borrar", fondo.ruta];
         borrador.running = true;
-    }
-    Timer {
-        id: olvidarBorrar
-        interval: 4000
-        onTriggered: panel.aBorrar = ""
     }
     Process {
         id: borrador
@@ -621,7 +616,7 @@ PanelWindow {
                     }
                     Texto {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: "¿A la papelera? Supr o Borrar otra vez (Esc no)"
+                        text: "¿Mover este fondo a la papelera?"
                         font.pixelSize: 13
                         color: Tema.rojo
                     }
@@ -635,17 +630,22 @@ PanelWindow {
                 spacing: 10
 
                 Repeater {
+                    // Al borrar, solo Mover a la papelera y Cancelar (a la
+                    // derecha, donde estaba Borrar)
                     model: [
                         {id: "azar", icono: "󰒝", texto: "Uno al azar"},
                         {id: "descubrir", icono: "󰍉", texto: "Buscar más fondos"},
-                        {id: "borrar", icono: "󰩹", texto: "Borrar"}
+                        {id: "borrar", icono: "󰩹", texto: "Borrar"},
+                        {id: "papelera", icono: "󰩹", texto: "Mover a la papelera", confirma: true},
+                        {id: "cancelar", icono: "󰅖", texto: "Cancelar", confirma: true}
                     ]
                     Rectangle {
                         id: boton
                         required property var modelData
-                        // Borrar: rojo con el ratón encima o si ya se ha pedido
-                        readonly property bool peligro: modelData.id === "borrar"
-                            && (botonRaton.containsMouse || panel.aBorrar !== "")
+                        visible: (modelData.confirma ?? false) === (panel.aBorrar !== "")
+                        // Borrar: rojo con el ratón encima; al confirmar, siempre
+                        readonly property bool peligro: modelData.id === "papelera"
+                            || (modelData.id === "borrar" && botonRaton.containsMouse)
                         width: filaBoton.width + 30
                         height: 36
                         radius: 18
@@ -662,7 +662,7 @@ PanelWindow {
                             spacing: 8
                             Texto { text: boton.modelData.icono; font.pixelSize: 14; color: boton.peligro ? Tema.oscuro : Tema.blanco }
                             Texto {
-                                text: boton.modelData.id === "borrar" && panel.aBorrar !== "" ? "¿Seguro? Otra vez" : boton.modelData.texto
+                                text: boton.modelData.texto
                                 font.pixelSize: 12
                                 color: boton.peligro ? Tema.oscuro : Tema.texto
                             }
@@ -675,7 +675,9 @@ PanelWindow {
                             onClicked: {
                                 if (boton.modelData.id === "azar")
                                     panel.poner(panel.fondos[Math.floor(Math.random() * panel.fondos.length)]);
-                                else if (boton.modelData.id === "borrar")
+                                else if (boton.modelData.id === "cancelar")
+                                    panel.aBorrar = "";
+                                else if (boton.modelData.id === "borrar" || boton.modelData.id === "papelera")
                                     panel.borrar(panel.elegido);
                                 else
                                     Paneles.alternar("ajustes", panel.modelData, "fondo");

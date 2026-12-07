@@ -3,8 +3,8 @@ pragma Singleton
 // ============================================================================
 //  Sesion — bloquear, suspender, cerrar sesión, reiniciar y apagar
 //
-//  Lo usa el menú de apagado (paneles/Apagado.qml). Para añadir opciones:
-//  una línea en «opciones».
+//  Lo usan el menú de apagado (paneles/Apagado.qml), el centro de control y
+//  el lanzador. Para añadir opciones: una línea en «opciones».
 // ============================================================================
 import QtQuick
 import Quickshell
@@ -26,6 +26,18 @@ Singleton {
         uptime.reload();
     }
 
+    // Desde un botón de otro panel: las que no tienen vuelta atrás abren el
+    // menú de apagado con su cuenta atrás; las demás, directas
+    function pedir(opcion, pantalla) {
+        if (!opcion?.peligrosa) {
+            elegir(opcion);
+            return;
+        }
+        Paneles.sesionElegida = opcion.titulo;
+        Paneles.alternar("apagado", pantalla, "");
+    }
+
+    // Hacerla ya, sin preguntar
     function elegir(opcion) {
         if (!opcion)
             return;

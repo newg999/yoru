@@ -25,7 +25,12 @@ Singleton {
     // página. Un clic que cambia el panel (en la barra) no es «un clic fuera»
     property real tocado: 0
     // (abrirPagina y alternar lo marcan al empezar; esto, lo demás: cerrar...)
-    onAbiertoChanged: tocado = Date.now()
+    onAbiertoChanged: {
+        tocado = Date.now();
+        // (si al final se abrió otro, que no quede un «Apagar» a medias)
+        if (abierto !== "" && abierto !== "apagado")
+            sesionElegida = "";
+    }
 
     // Islas en píldoras: el panel sale de la isla que lo abre, fundido con
     // ella (Panel.qml). BarraIslas apunta aquí sus islas, por pantalla
@@ -225,12 +230,13 @@ Singleton {
     property var anterior: null
 
     // Desde el menú de la isla (barra/BarraIsla.qml): lo ya escrito en su
-    // buscador pasa al lanzador, y cerrar sesión, reiniciar o apagar abren
-    // el menú de apagado con esa opción ya en marcha (su cuenta atrás de 3 s)
+    // buscador pasa al lanzador
     property string textoLanzador: ""
     // Abrir o cerrar la isla en una pantalla, en una página (0 Sistema,
     // 1 Menú, 2 Segundo plano): qs -c yoru ipc call isla menu (Mod+X)
     signal menuIsla(string pantalla, int pagina)
+    // Cerrar sesión, reiniciar o apagar desde otro panel (Sesion.pedir): el
+    // menú de apagado se abre con esa opción ya en marcha (cuenta atrás de 3 s)
     property string sesionElegida: ""
     function atras() {
         const a = anterior;
