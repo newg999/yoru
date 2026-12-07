@@ -70,7 +70,8 @@ cp "$AQUI"/iconos/*.svg crates/strata-kit/icons/catppuccin/
 
 echo "==> Compilando (unos 20 minutos)"
 PATH_ANTES=$PATH
-export CARGO_HOME="$CACHE/cargo"
+# (target, fuera de src: así al repetirlo solo se compila lo de Strata)
+export CARGO_HOME="$CACHE/cargo" CARGO_TARGET_DIR="$CACHE/target"
 if (( rust_bajado )); then
     export PATH="$RAIZ/bin:$PATH" LD_LIBRARY_PATH="$RAIZ/lib64" RUSTC="$RAIZ/bin/rustc"
 else
@@ -83,6 +84,6 @@ cargo build --locked --profile perf --bin strata
 unset LD_LIBRARY_PATH
 PATH=$PATH_ANTES
 
-target/perf/strata --version        # (si no arranca, no se instala)
-install -Dm755 target/perf/strata "$DESTINO"
+"$CACHE/target/perf/strata" --version        # (si no arranca, no se instala)
+install -Dm755 "$CACHE/target/perf/strata" "$DESTINO"
 echo "==> Lista en $DESTINO. Cierra Strata (pkill -x strata) y vuelve a abrirlo."

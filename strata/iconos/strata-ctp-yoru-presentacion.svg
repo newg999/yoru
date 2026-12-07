@@ -1,3 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
-	<g fill="none" stroke="var(--vscode-ctp-peach)" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 2.5h13M2.5 2.5v8h11v-8M8 10.5v2M5.5 14.5L8 12.5l2.5 2M5.5 8.5v-2M8 8.5v-4M10.5 8.5v-3"/></g>
+	<g fill="none" stroke="var(--vscode-ctp-peach)" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M2.5 2.5h11v8h-11z" fill="var(--vscode-ctp-peach)" fill-opacity=".35"/>
+		<path d="M1.5 2.5h13M8 10.5v2M5.5 14.5L8 12.5l2.5 2M5.5 8.5v-2M8 8.5v-4M10.5 8.5v-3"/>
+	</g>
 </svg>

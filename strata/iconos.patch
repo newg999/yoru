@@ -1,8 +1,8 @@
 diff --git a/crates/strata-app/src/entry_icon/mod.rs b/crates/strata-app/src/entry_icon/mod.rs
-index 1607508..ee5f47e 100644
+index 1607508..47938f4 100644
 --- a/crates/strata-app/src/entry_icon/mod.rs
 +++ b/crates/strata-app/src/entry_icon/mod.rs
-@@ -302,6 +302,30 @@ fn affix_pattern_icon(name: &str) -> Option<&'static str> {
+@@ -302,6 +302,33 @@ fn affix_pattern_icon(name: &str) -> Option<&'static str> {
          .map(|(_, _, icon)| *icon)
  }
  
@@ -16,6 +16,9 @@ index 1607508..ee5f47e 100644
 +        }
 +        "epub" | "mobi" | "azw3" | "cbz" | "cbr" | "djvu" => "strata-ctp-yoru-libro",
 +        "stl" | "3mf" | "step" | "stp" | "fcstd" | "gcode" | "blend" => "strata-ctp-yoru-modelo",
++        "torrent" => "strata-ctp-yoru-torrent",
++        "bin" | "rom" | "hex" | "fw" | "uf2" => "strata-ctp-yoru-firmware",
++        "chl" => "strata-ctp-yoru-canales",
 +        _ => match fallback_extension_icon(extension)? {
 +            FILE_SPREADSHEET => "strata-ctp-yoru-hoja",
 +            PRESENTATION => "strata-ctp-yoru-presentacion",
@@ -33,7 +36,7 @@ index 1607508..ee5f47e 100644
  fn fallback_extension_icon(extension: &str) -> Option<&'static str> {
      extension_icon_map().get(extension).copied()
  }
-@@ -343,6 +367,9 @@ fn icon_for_lowercased_name(original: &str, lowered: &str) -> &'static str {
+@@ -343,6 +370,9 @@ fn icon_for_lowercased_name(original: &str, lowered: &str) -> &'static str {
      if let Some(icon) = affix_pattern_icon(original) {
          return icon;
      }

@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
-	<g fill="none" stroke="var(--vscode-ctp-blue)" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 1.5h6l3 3v10h-9z"/>
+	<g fill="none" stroke="var(--vscode-ctp-blue)" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M3.5 1.5h6l3 3v10h-9z" fill="var(--vscode-ctp-blue)" fill-opacity=".35"/>
 		<path d="M9.5 1.5v3h3"/>
-		<path d="M5.5 7.5h5M5.5 9.5h5M5.5 11.5h3"/></g>
+		<path d="M5.5 7.5h5M5.5 9.5h5M5.5 11.5h3"/>
+	</g>
 </svg>

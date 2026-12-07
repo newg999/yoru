@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
-	<g fill="none" stroke="var(--vscode-ctp-sapphire)" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5l6 3.200v6.600L8 14.5l-6-3.200V4.700z"/>
-		<path d="M2 4.700L8 8l6-3.300M8 8v6.5"/></g>
+	<g fill="none" stroke="var(--vscode-ctp-sapphire)" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M8 1.5l6 3.200v6.600L8 14.5l-6-3.200V4.700z" fill="var(--vscode-ctp-sapphire)" fill-opacity=".35"/>
+		<path d="M2 4.700L8 8l6-3.300M8 8v6.5"/>
+	</g>
 </svg>
