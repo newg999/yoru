@@ -51,7 +51,9 @@ Singleton {
     }
     // Con la isla (barra/BarraIsla.qml), todo cuelga de ella: pantalla → isla
     property var islaUnica: ({})
-    function islaDe(enPantalla, nombre, enSeccion) {
+    // (desde: el lado del botón pulsado, si aún no es «origen»)
+    function islaDe(enPantalla, nombre, enSeccion, desde) {
+        const lado = desde ?? origen;
         if (Ajustes.isla) {
             const u = islaUnica[enPantalla?.name] ?? null;
             return u && u.visible ? u : null;
@@ -67,7 +69,7 @@ Singleton {
                 : enSeccion === "clima" ? (i.clima?.visible && i.clima.width > 0 ? i.clima : i.centro)
                 // las actualizaciones, de la suya (si no se ve, del estado)
                 : enSeccion === "actualizaciones" ? (i.novedades?.visible && i.novedades.width > 0 ? i.novedades : i.estado)
-                : enSeccion === "calendario" || origen !== "derecha" ? i.centro
+                : enSeccion === "calendario" || lado !== "derecha" ? i.centro
                 // las de la derecha, cada una de su isla (si no se ve, la del
                 // centro de control)
                 : ({red: i.red, bt: i.bt, sonido: i.sonido}[enSeccion]?.visible ? {red: i.red, bt: i.bt, sonido: i.sonido}[enSeccion] : null)
@@ -118,32 +120,39 @@ Singleton {
             cambio.pendiente = [enPantalla, pagina, lado, bajoIsla];
             const volver = anterior;
             deprisa();
+            relevando = abierto;
             cerrar();
             anterior = volver;
             cambio.restart();
             return;
         }
-        origen = lado ?? "centro";
-        ancla = bajoIsla ?? null;
-        // Si la página nueva cuelga de otra isla, el panel se desliza hasta
-        // ella sin cerrarse (Panel.qml: islaX y anchoSuave). Con «Paneles que
-        // salen de su isla», no: se cierra deprisa (vuelve a su isla) y se
-        // abre desde la nueva, también deprisa (rapido)
-        const cerrarYAbrir = (Ajustes.panelesDesdeIsla || Ajustes.panelesGota) && Ajustes.pildoras;
-        const despues = islaDe(enPantalla, "pildora", pagina);
-        if (cerrarYAbrir && !ya && antes && despues && antes !== despues && Tema.normal > 0) {
+        // Islas: si la página nueva cuelga de otra isla, el panel no viaja
+        // hasta ella (de la hora al wifi cruzaba toda la pantalla): se va
+        // donde está y sale en la nueva, los dos deprisa (rapido). Sueltos,
+        // navegando desde dentro (del centro de control al wifi), se queda
+        // en la suya
+        // («origen» y «ancla» cambian al abrir: si no, el que se va saltaba)
+        const cerrarYAbrir = Ajustes.pildoras && (Ajustes.panelesDesdeIsla || Ajustes.panelesGota || !desdeDentro);
+        const despues = islaDe(enPantalla, "pildora", pagina, lado ?? "centro");
+        if (cerrarYAbrir && abierto === "pildora" && pantalla === enPantalla && !ya && antes && despues && antes !== despues && Tema.normal > 0) {
             cambio.pendiente = [enPantalla, pagina, lado, bajoIsla];
             deprisa();
+            relevando = abierto;
             cerrar();
             cambio.restart();
             return;
         }
+        origen = lado ?? "centro";
+        ancla = bajoIsla ?? null;
         alternar("pildora", enPantalla, pagina);
     }
     // Al pasar de un panel a otro: se cierra y se abre deprisa (Panel.qml
     // mira «rapido» para la duración). Vuelve a lo normal cuando ya ha
     // terminado de abrirse el nuevo
     property bool rapido: false
+    // El panel que se ha ido para volver a salir en otro sitio: su ventana
+    // sigue puesta entre medias (crearla otra vez eran ~70 ms sin nada)
+    property string relevando: ""
     function deprisa() {
         rapido = true;
         normalidad.restart();
@@ -155,13 +164,14 @@ Singleton {
         id: cambio
         property var pendiente: null
         // (en la minimalista y la de Windows, lo justo: Tema.relevo)
-        interval: Ajustes.minimalista || Ajustes.windows ? Tema.relevo + 15 : 160
+        interval: Ajustes.minimalista || Ajustes.windows || !(Ajustes.panelesDesdeIsla || Ajustes.panelesGota) ? Tema.relevo + 15 : 160
         onTriggered: {
             const p = pendiente;
             pendiente = null;
             paneles.origen = p[2] ?? "centro";
             paneles.ancla = p[3] ?? null;
             paneles.alternar("pildora", p[0], p[1]);
+            paneles.relevando = "";
         }
     }
 
@@ -220,7 +230,7 @@ Singleton {
         }
         // De un panel abierto a otro (el reloj → las notificaciones): uno se
         // cierra y el otro se abre a la vez, los dos deprisa
-        if (abierto !== "" && abierto !== nombre && (Ajustes.panelesDesdeIsla || Ajustes.panelesGota))
+        if (abierto !== "" && abierto !== nombre && Ajustes.pildoras)
             deprisa();
         pantalla = enPantalla;
         seccion = enSeccion ?? "";

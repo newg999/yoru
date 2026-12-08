@@ -21,7 +21,6 @@ Panel {
     ancho: paginas.anchoPedido + 4
     // Bajo la isla pulsada, de su ancho (la música en las píldoras)
     ancla: Paneles.seccion === "musica" ? Paneles.ancla : null
-    visible: abierto || progreso > 0
 
     Column {
         width: parent.width

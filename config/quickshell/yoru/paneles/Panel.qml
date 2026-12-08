@@ -197,10 +197,12 @@ PanelWindow {
                 // (de un panel a otro, deprisa: Paneles.rapido)
                 : ventana.puedeGota ? (ventana.abierto ? ventana.durGota : (Paneles.rapido ? 240 : 320))
                 : ventana.puedeDesdeIsla ? (ventana.abierto ? ventana.durAbrir : (Paneles.rapido ? 160 : 260))
+                : ventana.puedeSuelto ? (ventana.abierto ? 220 : Paneles.rapido ? Tema.relevo : 140)
                 : !ventana.abierto ? (Paneles.rapido && caja.pegado ? Tema.relevo : Tema.ms(170))
                 : ventana.persiana ? ventana.durPersiana
                 : Tema.ms(caja.pegado ? (Paneles.rapido ? 220 : 300) : 380)
             easing.type: ventana.puedeGota || ventana.puedeDesdeIsla || (ventana.abierto && ventana.persiana) ? Easing.Linear
+                : ventana.puedeSuelto ? (ventana.abierto ? Easing.OutQuint : Easing.OutQuad)
                 : !ventana.abierto ? Easing.InCubic : caja.pegado ? Easing.OutQuint : Easing.OutBack
             easing.overshoot: 1.4
         }
@@ -227,6 +229,13 @@ PanelWindow {
     readonly property bool puedeGota: Ajustes.panelesGota && Tema.normal > 0
         && Ajustes.pildoras && !Ajustes.minimalista && !vertical && !abajo && lado !== "medio"
     readonly property bool gota: puedeGota && caja.colgado
+    // Suelto bajo su isla («Aparecen sueltos»): nace del icono pulsado,
+    // creciendo un poco desde él (96 → 100 %) con un fundido. Si va a salir
+    // otro, se funde quieto donde está, sin encoger ni viajar (como en
+    // DankMaterialShell; el «fade through» de Material)
+    readonly property bool puedeSuelto: Ajustes.pildoras && !puedeGota && !puedeDesdeIsla && !vertical && !abajo
+        && lado !== "medio" && Tema.normal > 0
+    readonly property real fSuelto: !abierto && Paneles.rapido ? 1 : hasta1
     readonly property int durGota: Paneles.rapido ? 360 : 480
     // El hueco entre la isla y el panel que ha goteado de ella
     readonly property int huecoGota: 10
@@ -327,7 +336,9 @@ PanelWindow {
     }
 
     screen: modelData
-    visible: abierto || progreso > 0
+    // (o va a volver a salir enseguida en otro sitio: Paneles.relevando)
+    readonly property bool vuelve: Paneles.relevando === nombre && Paneles.pantalla === modelData
+    visible: abierto || progreso > 0 || vuelve
     color: "transparent"
     anchors { top: true; bottom: true; left: true; right: true }
     exclusionMode: ExclusionMode.Ignore
@@ -337,7 +348,7 @@ PanelWindow {
     // Si se cierra porque se abre otro (del wifi al Inicio), lo sigue
     // teniendo mientras se va: si lo soltaba al momento, el teclado volvía un
     // instante a la ventana de detrás y su borde de foco destellaba en blanco
-    WlrLayershell.keyboardFocus: abierto || (progreso > 0 && Paneles.abierto !== "")
+    WlrLayershell.keyboardFocus: abierto || vuelve || (progreso > 0 && Paneles.abierto !== "")
         ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
     // Sin desenfoque detrás del recuadro (las islas de la barra sí lo
@@ -501,7 +512,16 @@ PanelWindow {
             // Con las islas, como los paneles del dock: nace sin alto bajo la
             // isla (o la barra) y se estira con rebote (progreso pasa de 1)
             readonly property real altoFinal: interior.implicitHeight + 32
-            height: ventana.gota ? altoFinal
+            readonly property bool suelto: ventana.puedeSuelto && colgado
+            // Fundido entero, como una sola imagen (si no, se transparentaban
+            // unas cosas sobre otras)
+            layer.enabled: suelto && ventana.visible && ventana.progreso < 1
+            transform: Scale {
+                origin.x: Math.max(0, Math.min(caja.width, ventana.fuenteX - caja.x))
+                xScale: caja.suelto ? 0.96 + 0.04 * ventana.fSuelto : 1
+                yScale: xScale
+            }
+            height: ventana.gota || suelto ? altoFinal
                 : ventana.desdeIsla
                 ? ventana.tapa + Math.max(0, Math.round(altoFinal * ventana.fAlto))
                 : comoDock ? Math.max(0, altoFinal * (ventana.persiana ? ventana.fPersiana : ventana.progreso)) : altoFinal
@@ -537,6 +557,7 @@ PanelWindow {
                 : fundido ? parent.height - height + (1 - ventana.hasta1) * 56
                 : ventana.desdeIsla ? -ventana.tapa
                 : ventana.gota ? ventana.huecoGota
+                : suelto ? ventana.separacion - (1 - ventana.fSuelto) * 8
                 : colgado ? ventana.separacion
                 : comoDock ? (pegado ? 0 : Tema.hueco)
                 : pegado ? -(1 - ventana.hasta1) * height
@@ -553,6 +574,7 @@ PanelWindow {
             // (goteando: aparece encima de la gota cuando ya casi es él)
             opacity: ventana.gota ? formaPanel.cl((formaPanel.pB - 0.5) / 0.5)
                 : ventana.desdeIsla ? 1
+                : suelto ? ventana.hasta1
                 : comoDock ? (ventana.abierto ? 1 : Math.min(1, ventana.progreso * 2.5))
                 : fundido ? Math.min(1, ventana.hasta1 * 1.6)
                 : pegado ? 1 : ventana.hasta1
@@ -648,13 +670,13 @@ PanelWindow {
                     // fotograma reiniciaba el fundido y el contenido no llegaba
                     // hasta que la caja se paraba)
                     readonly property bool mostrar: ventana.abierto && ventana.progreso > (ventana.desdeIsla ? 0.3 : 0.2)
-                    opacity: !caja.comoDock || mostrar ? 1 : 0
+                    opacity: !caja.comoDock || caja.suelto || mostrar ? 1 : 0
                     Behavior on opacity {
-                        enabled: caja.comoDock
+                        enabled: caja.comoDock && !caja.suelto
                         NumberAnimation { duration: Tema.ms(interior.mostrar ? (ventana.desdeIsla ? 220 : 260) : 90); easing.type: Easing.OutCubic }
                     }
                     transform: Translate {
-                        y: caja.comoDock ? -ventana.subida * (ventana.desdeIsla ? 10 : 14) : 0
+                        y: caja.comoDock && !caja.suelto ? -ventana.subida * (ventana.desdeIsla ? 10 : 14) : 0
                     }
                 }
             }

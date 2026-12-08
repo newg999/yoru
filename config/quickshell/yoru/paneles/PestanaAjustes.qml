@@ -575,7 +575,7 @@ Item {
                     opciones: [
                         {id: "isla", icono: "󰹑", texto: "La isla se convierte"},
                         {id: "gota", icono: "󰖌", texto: "Gotean de su isla"},
-                        {id: "persiana", icono: "󰁅", texto: "Bajan sueltos"}
+                        {id: "persiana", icono: "󰁅", texto: "Aparecen sueltos"}
                     ]
                     valor: Ajustes.panelesGota ? "gota" : Ajustes.panelesDesdeIsla ? "isla" : "persiana"
                     onElegir: id => {
@@ -593,7 +593,7 @@ Item {
                         ? "Como los avisos: bajo la isla nace una gota que se suelta y se ensancha hasta ser el panel; al cerrarlo, la isla se la traga"
                         : Ajustes.panelesDesdeIsla
                         ? "La isla se ensancha y el panel baja pegado a ella, con sus iconos arriba para cambiar de página; al cerrarlo, vuelve a ser isla"
-                        : "El panel baja suelto bajo su isla, como una persiana"
+                        : "El panel aparece suelto bajo su isla, creciendo desde el icono que pulsas"
                     font.pixelSize: 11
                     font.bold: false
                     color: Tema.gris
