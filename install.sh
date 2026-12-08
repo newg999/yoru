@@ -636,6 +636,10 @@ enlazar_todo() {
     for app in "$REPO"/system/applications/*.desktop; do
         enlazar "$app" "$HOME/.local/share/applications/$(basename "$app")"
     done
+    # Y sus iconos (Nocturno)
+    for app in "$REPO"/system/icons/*.svg; do
+        enlazar "$app" "$HOME/.local/share/icons/hicolor/scalable/apps/$(basename "$app")"
+    done
 
     paso "Comando yoru (mantenimiento)"
     enlazar "$REPO/bin/yoru" "$HOME/.local/bin/yoru"

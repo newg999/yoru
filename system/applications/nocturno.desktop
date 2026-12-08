@@ -7,7 +7,10 @@ Name=Nocturno
 GenericName=Reproductor de música
 Comment=Música: doble clic en una canción y suena
 Keywords=nocturno;música;musica;reproductor;canciones;audio;mp3;flac;player;
-Icon=multimedia-audio-player
+# (system/icons/, enlazado por install.sh)
+Icon=org.yoru.Nocturno
+# El app-id de su ventana: así la barra sabe que es esta app
+StartupWMClass=org.yoru.Nocturno
 Exec=nocturno %F
 Terminal=false
 Categories=AudioVideo;Audio;Player;

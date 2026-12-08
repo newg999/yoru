@@ -28,7 +28,7 @@ Singleton {
         [["calc"], "󰈛"],   // LibreOffice Calc
         [["impress"], "󰈧"],   // LibreOffice Impress
         [["mpv", "vlc", "celluloid", "dragon", "haruna", "totem", "showtime"], "󰕧"],   // vídeo
-        [["elisa", "rhythmbox", "amberol", "music"], "󰝚"],   // música
+        [["nocturno", "elisa", "rhythmbox", "amberol", "music"], "󰝚"],   // música
         [["gwenview", "loupe", "eog", "image"], "󰋩"],   // imágenes
         [["settings", "control-center", "systemsettings"], "󰒓"],   // ajustes
         [["discover", "software", "store"], "󰏗"],   // tiendas de apps
