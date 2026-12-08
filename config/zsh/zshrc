@@ -70,3 +70,4 @@ fi
 # ssh desde kitty: kitten ssh copia el terminfo de kitty al servidor
 # (evita "unknown terminal type", backspace roto, clear/htop fallando...)
 [[ "$TERM" == "xterm-kitty" ]] && alias ssh="kitten ssh"
+export ANDROID_HOME=$HOME/Android/Sdk; export PATH=$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator
