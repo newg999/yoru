@@ -61,7 +61,7 @@ Column {
     Rectangle {
         width: parent.width
         height: 36
-        radius: 18
+        radius: Tema.pildora(18)
         color: Tema.claro(0.04)
         border.width: 1
         border.color: buscar.activeFocus ? Tema.claro(0.5) : Tema.claro(0.1)

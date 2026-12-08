@@ -8,7 +8,7 @@
 //  Lo que no puede leer de tu carpeta personal (el usuario greetd no entra
 //  en ella) lo deja tu sesión en /usr/share/backgrounds/yoru/:
 //    inicio        tu fondo, ya desenfocado (niri/scripts/wallpaper.sh)
-//    inicio.json   colores y letra (bloqueo/Bloqueo.qml, al cambiarlos)
+//    inicio.json   colores, letra y esquinas (bloqueo/Bloqueo.qml, al cambiarlos)
 //
 //  Si hay varios usuarios, ‹ › (junto al nombre) pasa al siguiente.
 //  Abajo a la derecha: la sesión (Niri, Plasma...); abajo a la izquierda, ⏻
@@ -151,6 +151,7 @@ ShellRoot {
                 colorOscuro: raiz.estilo.fondo
                 colorRojo: raiz.estilo.rojo
                 fuente: raiz.estilo.fuente
+                recto: raiz.estilo.recto ?? false
                 nombre: raiz.usuario.visible
                 mensaje: raiz.mensaje
                 error: raiz.error

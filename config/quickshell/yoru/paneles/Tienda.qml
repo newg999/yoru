@@ -437,7 +437,7 @@ Panel {
                     readonly property bool elegida: panel.categoria === modelData.id
                     width: chipTexto.implicitWidth + 22
                     height: 28
-                    radius: 14
+                    radius: Tema.pildora(14)
                     color: elegida ? Tema.seleccion : chipRaton.containsMouse ? Tema.cajaHover : Tema.caja
                     border.width: 1
                     border.color: elegida ? Tema.seleccionBorde : "transparent"

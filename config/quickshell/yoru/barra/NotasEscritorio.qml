@@ -293,7 +293,7 @@ Scope {
                                         visible: linea.b.tipo === "tarea"
                                         y: 2
                                         width: 14; height: 14
-                                        radius: 4
+                                        radius: Tema.pildora(4)
                                         color: linea.b.hecha ? Tema.blanco : "transparent"
                                         border.width: 1.5
                                         border.color: linea.b.hecha ? Tema.blanco : Tema.claro(0.45)

@@ -462,7 +462,7 @@ Scope {
                             anchors.bottomMargin: 6
                             width: filaValor.implicitWidth + 12
                             height: 20
-                            radius: 10
+                            radius: Tema.pildora(10)
                             color: Qt.rgba(0.05, 0.08, 0.11, 0.78)
                             Row {
                                 id: filaValor
@@ -521,7 +521,7 @@ Scope {
                         y: py + 6
                         width: textoAero.implicitWidth + 14
                         height: 20
-                        radius: 10
+                        radius: Tema.pildora(10)
                         color: Qt.rgba(0.05, 0.08, 0.11, 0.82)
                         border.width: 1
                         border.color: modelData.llueve ? "#4aa3ff" : "#9cc8f0"
@@ -540,7 +540,7 @@ Scope {
                             anchors.topMargin: 4
                             width: textoAeroInfo.implicitWidth + 14
                             height: 20
-                            radius: 10
+                            radius: Tema.pildora(10)
                             color: Tema.panel
                             Texto {
                                 id: textoAeroInfo
@@ -597,7 +597,7 @@ Scope {
                 y: Math.max(8, encima.point.position.y - height - 10)
                 width: filaCursor.implicitWidth + 16
                 height: 26
-                radius: 13
+                radius: Tema.pildora(13)
                 color: Tema.panel
                 border.width: Tema.borde(1)
                 border.color: Tema.claro(0.2)
@@ -681,7 +681,7 @@ Scope {
                             anchors.verticalCenter: parent.verticalCenter
                             width: filaChip.implicitWidth + 22
                             height: 34
-                            radius: 17
+                            radius: Tema.pildora(17)
                             color: elegido ? Tema.blanco : chipRaton.containsMouse ? Tema.cajaHover : "transparent"
                             Behavior on color { ColorAnimation { duration: Tema.hover } }
                             Row {
@@ -746,7 +746,7 @@ Scope {
                 y: cabecera.y + cabecera.height + 12
                 width: Math.min(parent.width - 32, filaAviso.implicitWidth + 28)
                 height: 32
-                radius: 16
+                radius: Tema.pildora(16)
                 Row {
                     id: filaAviso
                     anchors.centerIn: parent
@@ -851,7 +851,7 @@ Scope {
                         visible: ventana.desfase !== 0
                         width: textoAhora.implicitWidth + 20
                         height: 28
-                        radius: 14
+                        radius: Tema.pildora(14)
                         color: ahoraRaton.containsMouse ? Tema.cajaHover : Tema.caja
                         Texto {
                             id: textoAhora

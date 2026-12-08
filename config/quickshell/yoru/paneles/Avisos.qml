@@ -218,7 +218,7 @@ PanelWindow {
                 // Ajustes: sin él, se perdían contra lo de detrás)
                 border.color: urgente ? Tema.rojo : fondo.hay ? Tema.claro(0.06) : Tema.claro(0.10)
                 border.width: urgente ? 2 : fondo.hay ? 1 : Math.max(1, Tema.borde(2))
-                radius: fondo.hay ? 12 : Tema.radioPanel
+                radius: fondo.hay ? Tema.pildora(12) : Tema.radioPanel
 
                 // Entra desde la derecha; en un recuadro, se funde y baja un
                 // poco (aquí y no en «add» de la lista: si llegan varias

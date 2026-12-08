@@ -427,8 +427,9 @@ def tema_strata(p):
 
 
 def letra_strata(archivo):
-    """La letra de Yoru en Strata, si usa el tema «Yoru». Solo lee sus ajustes
-    al arrancar: abierto, se nota al volver a abrirlo"""
+    """La letra de Yoru en Strata, si usa el tema «Yoru», y sus esquinas: rectas
+    con la barra minimalista; al dejarla, las de serie (60 %). Solo lee sus
+    ajustes al arrancar: abierto, se nota al volver a abrirlo"""
     try:
         texto = archivo.read_text()
     except OSError:
@@ -437,7 +438,12 @@ def letra_strata(archivo):
         return
     fuente, px = letra_yoru()
     nuevo = texto
-    for clave, valor in (("interface_font", json.dumps(fuente, ensure_ascii=False)), ("text_size", px)):
+    cambios = [("interface_font", json.dumps(fuente, ensure_ascii=False)), ("text_size", px)]
+    if barra_yoru() == "minimalista":
+        cambios.append(("corner_roundness", 0))
+    elif re.search(r"^corner_roundness = 0$", texto, re.M):     # (otra elegida a mano se respeta)
+        cambios.append(("corner_roundness", 60))
+    for clave, valor in cambios:
         linea = f"{clave} = {valor}"
         nuevo, veces = re.subn(rf"^{clave} = .*$", lambda _: linea, nuevo, flags=re.M)
         if not veces:       # (arriba: al final podría caer dentro de una [sección])
@@ -470,6 +476,14 @@ def letra_yoru():
     except (OSError, ValueError):
         pass
     return fuente, px
+
+
+def barra_yoru():
+    """El estilo de la barra («arriba», «minimalista»...: ajustes.json)"""
+    try:
+        return json.loads((ESTADO.parent / "ajustes.json").read_text()).get("barra") or "arriba"
+    except (OSError, ValueError):
+        return "arriba"
 
 
 def fuentes_kde():

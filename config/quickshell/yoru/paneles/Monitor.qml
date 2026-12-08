@@ -196,7 +196,7 @@ Panel {
                         id: chip
                         required property var modelData
                         readonly property bool elegido: panel.filtro === modelData[0]
-                        width: chipTexto.implicitWidth + 22; height: 28; radius: 14
+                        width: chipTexto.implicitWidth + 22; height: 28; radius: Tema.pildora(14)
                         color: elegido ? Tema.seleccion : chipRaton.containsMouse ? Tema.cajaHover : Tema.caja
                         border.width: 1
                         border.color: elegido ? Tema.seleccionBorde : "transparent"
@@ -389,7 +389,7 @@ Panel {
 
                         // CPU y memoria en "pastillas" que se aclaran con el uso
                         Rectangle {
-                            x: parent.width - 310; width: 60; height: 24; radius: 12
+                            x: parent.width - 310; width: 60; height: 24; radius: Tema.pildora(12)
                             anchors.verticalCenter: parent.verticalCenter
                             color: fila.p.cpu > 50 ? Tema.rojo : Tema.claro(0.05 + Math.min(0.3, fila.p.cpu / 100))
                             Texto {
@@ -399,7 +399,7 @@ Panel {
                             }
                         }
                         Rectangle {
-                            x: parent.width - 220; width: 90; height: 24; radius: 12
+                            x: parent.width - 220; width: 90; height: 24; radius: Tema.pildora(12)
                             anchors.verticalCenter: parent.verticalCenter
                             readonly property real parte: panel.datos ? fila.p.mem / panel.datos.memTotal : 0
                             color: parte > 0.05 ? Tema.conAlfa(Tema.rojo, 0.7)

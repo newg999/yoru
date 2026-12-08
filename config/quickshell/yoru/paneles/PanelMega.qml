@@ -106,7 +106,7 @@ Panel {
             Rectangle {
                 anchors { right: parent.right; verticalCenter: parent.verticalCenter }
                 height: 22
-                radius: 11
+                radius: Tema.pildora(11)
                 width: Math.min(ficha.implicitWidth + 16, parent.width - 120)
                 color: panel.alDia ? Tema.claro(0.12) : Tema.caja
                 border.width: 1

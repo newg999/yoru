@@ -382,7 +382,7 @@ PanelWindow {
                     // La tecla
                     Rectangle {
                         anchors.horizontalCenter: parent.horizontalCenter
-                        width: 22; height: 22; radius: 6
+                        width: 22; height: 22; radius: Tema.pildora(6)
                         color: Tema.claro(0.08)
                         border.width: 1
                         border.color: Tema.claro(0.2)

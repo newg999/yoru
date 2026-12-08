@@ -108,8 +108,13 @@ Singleton {
         // el suyo. Antes se deslizaba hasta allí con la página de antes
         // dentro y se veía un momento el calendario donde iba el wifi
         // (la que se cierra se queda en su sitio: «origen» cambia al abrir)
-        if (Ajustes.minimalista && abierto === "pildora" && pantalla === enPantalla && !ya
-                && origen !== (lado ?? "centro") && Tema.normal > 0) {
+        // Barra de Windows: siempre que se pulse otro botón de la barra (del
+        // centro de control a la hora), como en Windows 11: uno se va y sube
+        // el otro. Son el mismo panel, y al cambiar de página allí mismo
+        // saltaba de ancho con la de antes aún dentro
+        const otroSitio = Ajustes.minimalista && origen !== (lado ?? "centro");
+        const otroBoton = Ajustes.windows && !desdeDentro;
+        if ((otroSitio || otroBoton) && abierto === "pildora" && pantalla === enPantalla && !ya && Tema.normal > 0) {
             cambio.pendiente = [enPantalla, pagina, lado, bajoIsla];
             const volver = anterior;
             deprisa();
@@ -149,8 +154,8 @@ Singleton {
     Timer {
         id: cambio
         property var pendiente: null
-        // (la persiana de la minimalista tarda 170 ms en subir)
-        interval: Ajustes.minimalista ? 190 : 160
+        // (en la minimalista y la de Windows, lo justo: Tema.relevo)
+        interval: Ajustes.minimalista || Ajustes.windows ? Tema.relevo + 15 : 160
         onTriggered: {
             const p = pendiente;
             pendiente = null;
@@ -164,7 +169,7 @@ Singleton {
     Timer {
         id: cambioPanel
         property var pendiente: null
-        interval: 190
+        interval: Tema.relevo + 15
         onTriggered: {
             const p = pendiente;
             pendiente = null;
@@ -204,9 +209,11 @@ Singleton {
         }
         // Minimalista: de un panel abierto a otro (el calendario → las
         // notificaciones, los dos en el centro), primero se recoge uno y
-        // luego baja el otro; a la vez se cruzaban en el mismo hueco
-        if (Ajustes.minimalista && abierto !== "" && abierto !== nombre && Tema.normal > 0) {
+        // luego baja el otro; a la vez se cruzaban en el mismo hueco (y en la
+        // de Windows, con los de la derecha)
+        if ((Ajustes.minimalista || Ajustes.windows) && abierto !== "" && abierto !== nombre && Tema.normal > 0) {
             cambioPanel.pendiente = [nombre, enPantalla, enSeccion];
+            deprisa();
             cerrar();
             cambioPanel.restart();
             return;

@@ -212,7 +212,7 @@ Scope {
 
         width: Math.round(118 * e)
         height: Math.round(76 * e)
-        radius: Math.round(14 * e)
+        radius: Tema.pildora(Math.round(14 * e))
         color: escritorio.fondo
 
         // El uso, como agua que sube desde abajo (y ondea con el
@@ -444,7 +444,7 @@ Scope {
             property real e: 1
             width: Math.round(244 * e)
             height: Math.round(118 * e)
-            radius: Math.round(16 * e)
+            radius: Tema.pildora(Math.round(16 * e))
             color: escritorio.fondo
             Mono {
                 e: tiempo.e
@@ -528,7 +528,7 @@ Scope {
             property real e: 1
             width: Math.round(244 * e)
             height: Math.round(214 * e)
-            radius: Math.round(16 * e)
+            radius: Tema.pildora(Math.round(16 * e))
             color: escritorio.fondo
             readonly property date hoy: reloj.date
             readonly property var casillas: {
@@ -608,7 +608,7 @@ Scope {
             readonly property int lado: Math.round(56 * e)
             width: Math.round(244 * e)
             height: lado + 2 * Math.round(12 * e)
-            radius: Math.round(16 * e)
+            radius: Tema.pildora(Math.round(16 * e))
             color: escritorio.fondo
 
             // Carátula, o una nota
@@ -618,7 +618,7 @@ Scope {
                 anchors.verticalCenter: parent.verticalCenter
                 width: tarjetaMusica.lado
                 height: tarjetaMusica.lado
-                radius: Math.round(10 * tarjetaMusica.e)
+                radius: Tema.pildora(Math.round(10 * tarjetaMusica.e))
                 color: Tema.claro(0.07)
                 Text {
                     anchors.centerIn: parent
@@ -681,7 +681,7 @@ Scope {
                             required property var modelData
                             width: Math.round(22 * tarjetaMusica.e)
                             height: width
-                            radius: Math.round(6 * tarjetaMusica.e)
+                            radius: Tema.pildora(Math.round(6 * tarjetaMusica.e))
                             color: botonRaton.containsMouse && tarjetaMusica.reproductor ? Tema.claro(0.14) : Tema.claro(0.07)
                             Text {
                                 anchors.centerIn: parent
@@ -816,7 +816,7 @@ Scope {
                     anchors { left: parent.left; bottom: parent.top; bottomMargin: 10; leftMargin: -6 }
                     width: etiqueta.implicitWidth + 16
                     height: 22
-                    radius: 11
+                    radius: Tema.pildora(11)
                     color: Tema.sombra(0.85)
                     Texto {
                         id: etiqueta
@@ -881,7 +881,7 @@ Scope {
                 id: herramientas
                 width: fila.implicitWidth + 16
                 height: 44
-                radius: 22
+                radius: Tema.pildora(22)
                 color: Tema.panel
                 border.width: 1
                 border.color: Tema.claro(0.2)
@@ -906,7 +906,7 @@ Scope {
                         anchors.verticalCenter: parent.verticalCenter
                         width: t.implicitWidth + 22
                         height: 30
-                        radius: 15
+                        radius: Tema.pildora(15)
                         color: fuerte ? (r.containsMouse ? Qt.lighter(Tema.blanco, 1.1) : Tema.blanco)
                             : r.containsMouse ? Tema.cajaHover : Tema.caja
                         Texto {

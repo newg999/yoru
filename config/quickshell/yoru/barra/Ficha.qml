@@ -67,7 +67,7 @@ ClippingRectangle {
     implicitWidth: comoDock
         ? (texto === "" ? Math.max(implicitHeight, fila.implicitWidth + 8) : fila.implicitWidth + 2 * 6)
         : texto === "" ? implicitHeight : fila.implicitWidth + 2 * (icono === "" ? 10 : 9)
-    radius: height / 2
+    radius: Tema.pildora(height / 2)
     color: elegida ? Tema.claro(0.16)
         : comoDock ? "transparent"
         : activa ? (hover && pulsable ? Qt.lighter(Tema.blanco, 1.1) : Tema.blanco)

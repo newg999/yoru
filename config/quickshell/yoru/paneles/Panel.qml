@@ -143,17 +143,17 @@ PanelWindow {
     property real islaAncho: islaAnchoReal
     Behavior on islaX {
         enabled: ventana.asentado
-        NumberAnimation { duration: Tema.normal > 0 ? 460 : 0; easing.type: Easing.OutQuint }
+        NumberAnimation { duration: Tema.ms(460); easing.type: Easing.OutQuint }
     }
     Behavior on islaAncho {
         enabled: ventana.asentado
-        NumberAnimation { duration: Tema.normal > 0 ? 460 : 0; easing.type: Easing.OutQuint }
+        NumberAnimation { duration: Tema.ms(460); easing.type: Easing.OutQuint }
     }
     // Y su ancho (la página nueva pide otro): se ensancha o estrecha a la vez
     property real anchoSuave: ancho
     Behavior on anchoSuave {
         enabled: ventana.asentado
-        NumberAnimation { duration: Tema.normal > 0 ? 460 : 0; easing.type: Easing.OutQuint }
+        NumberAnimation { duration: Tema.ms(460); easing.type: Easing.OutQuint }
     }
     readonly property int bajoIslas: Tema.margenBarra + Tema.altoBarra
     // El hueco entre la isla y el panel que cuelga de ella
@@ -197,7 +197,9 @@ PanelWindow {
                 // (de un panel a otro, deprisa: Paneles.rapido)
                 : ventana.puedeGota ? (ventana.abierto ? ventana.durGota : (Paneles.rapido ? 240 : 320))
                 : ventana.puedeDesdeIsla ? (ventana.abierto ? ventana.durAbrir : (Paneles.rapido ? 160 : 260))
-                : !ventana.abierto ? 170 : ventana.persiana ? ventana.durPersiana : caja.pegado ? 300 : 380
+                : !ventana.abierto ? (Paneles.rapido && caja.pegado ? Tema.relevo : Tema.ms(170))
+                : ventana.persiana ? ventana.durPersiana
+                : Tema.ms(caja.pegado ? (Paneles.rapido ? 220 : 300) : 380)
             easing.type: ventana.puedeGota || ventana.puedeDesdeIsla || (ventana.abierto && ventana.persiana) ? Easing.Linear
                 : !ventana.abierto ? Easing.InCubic : caja.pegado ? Easing.OutQuint : Easing.OutBack
             easing.overshoot: 1.4
@@ -284,7 +286,7 @@ PanelWindow {
     // mismo muelle, pero sin rebote (pegado a la barra, pasarse quedaba
     // raro) y sin ensanchar: antes OutQuint en 300 ms, que arrancaba de golpe
     readonly property bool persiana: caja.pegado && caja.comoDock && !desdeIsla
-    readonly property int durPersiana: Paneles.rapido ? 260 : 340
+    readonly property int durPersiana: Tema.ms(Paneles.rapido ? 260 : 340)
     readonly property real fPersiana: !abierto || progreso >= 1 ? progreso
         : muelle(progreso * durPersiana / 1000, 0.36 * durPersiana / 440, 1)
     readonly property real fAncho: abierto ? enMuelle(progreso, 0, 0.36, 1) : cierre(tramo(progreso, 0, 0.4))
@@ -478,11 +480,14 @@ PanelWindow {
             readonly property bool colgado: ventana.isla !== null && !enMedio
             // Colgando, nace del ancho de la isla y se ensancha hasta el suyo
             readonly property real anchoFinal: colgado ? Math.max(anclado ? ventana.ancla.ancho : ventana.anchoSuave, ventana.islaAncho)
-                : anclado ? ventana.ancla.ancho : ventana.ancho
+                : anclado ? ventana.ancla.ancho
+                // (con la de Windows, del centro de control al wifi, también suave)
+                : fundido ? ventana.anchoSuave : ventana.ancho
             // El ancho al que va (sin animar): el contenido toma ya este y
             // queda centrado mientras la caja se desliza y cambia de ancho
             // (si siguiera el ancho animado, el texto se recolocaba a cada paso)
             readonly property real anchoMeta: colgado ? Math.max(anclado ? ventana.ancla.ancho : ventana.ancho, ventana.islaAnchoReal)
+                : fundido && !anclado ? ventana.ancho
                 : anchoFinal
             readonly property real xFinal: Math.round(Math.max(Tema.margenLados, Math.min(parent.width - anchoFinal - Tema.margenLados,
                 ventana.islaX + (ventana.islaAncho - anchoFinal) / 2)))
@@ -602,7 +607,8 @@ PanelWindow {
             // abrirse toma su tamaño directamente, sin arrastrar el de la última vez
             Behavior on height {
                 enabled: ventana.abierto && ventana.progreso === 1 && !animSubida.running
-                NumberAnimation { duration: Tema.rebote * 0.75; easing.type: Easing.OutBack; easing.overshoot: 0.8 }
+                // (pegado a la barra, sin rebote: parecía despegarse de ella)
+                NumberAnimation { duration: Tema.rebote * 0.75; easing.type: caja.pegado ? Easing.OutCubic : Easing.OutBack; easing.overshoot: 0.8 }
             }
 
             // Los clics dentro del recuadro no lo cierran
@@ -645,7 +651,7 @@ PanelWindow {
                     opacity: !caja.comoDock || mostrar ? 1 : 0
                     Behavior on opacity {
                         enabled: caja.comoDock
-                        NumberAnimation { duration: interior.mostrar ? (ventana.desdeIsla ? 220 : 260) : 90; easing.type: Easing.OutCubic }
+                        NumberAnimation { duration: Tema.ms(interior.mostrar ? (ventana.desdeIsla ? 220 : 260) : 90); easing.type: Easing.OutCubic }
                     }
                     transform: Translate {
                         y: caja.comoDock ? -ventana.subida * (ventana.desdeIsla ? 10 : 14) : 0

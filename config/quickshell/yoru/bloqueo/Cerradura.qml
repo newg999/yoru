@@ -51,6 +51,7 @@ Item {
     property color colorRojo: "#bf616a"
     property string fuente: "Noto Sans"
     property bool animar: true
+    property bool recto: false                // cajas y menús con esquinas rectas (barra minimalista)
     // En reposo, solo la hora: la contraseña sale al escribir (o con un clic)
     property bool soloAlEscribir: false
 
@@ -359,7 +360,7 @@ Item {
                 : cerradura.anchoCampo
             Behavior on width { NumberAnimation { duration: cerradura.animar ? 220 : 0; easing.type: Easing.OutBack; easing.overshoot: 1.2 } }
             height: 44
-            radius: height / 2
+            radius: cerradura.recto ? 0 : height / 2
             color: cerradura.soloAlEscribir ? cerradura.conAlfa(cerradura.colorOscuro, 0.6)
                 : cerradura.conAlfa(cerradura.colorAcento, 0.08)
             border.width: 1
@@ -549,7 +550,7 @@ Item {
         anchors { left: botonEnergia.left; bottom: botonEnergia.top; bottomMargin: 8 }
         width: 170
         height: opciones.height + 12
-        radius: 14
+        radius: cerradura.recto ? 0 : 14
         color: cerradura.conAlfa(cerradura.colorOscuro, 0.92)
         border.width: 1
         border.color: cerradura.conAlfa(cerradura.colorAcento, 0.15)
@@ -568,7 +569,7 @@ Item {
                     required property var modelData
                     width: parent.width
                     height: 36
-                    radius: 9
+                    radius: cerradura.recto ? 0 : 9
                     color: cerradura.conAlfa(cerradura.colorAcento, opcion.containsMouse ? 0.1 : 0)
                     Row {
                         anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter }

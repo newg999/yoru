@@ -117,6 +117,8 @@ Singleton {
     // después de cambiarla (ya guardada y sin lanzarlo a cada paso del deslizador)
     onFuenteChanged: letraQt.restart()
     onLetraChanged: letraQt.restart()
+    // (y las esquinas de Strata: rectas con la minimalista)
+    onRectoChanged: letraQt.restart()
     Timer {
         id: letraQt
         interval: 800
@@ -135,7 +137,16 @@ window-rule {
     geometry-corner-radius ${datos.barra === "minimalista" ? 0 : datos.radio + 4}
     clip-to-geometry true
 }
-` + (datos.barra === "minimalista" ? `layout {
+` + (datos.barra === "minimalista" ? `// Las apps que dibujan su propio marco (Brave), también rectas y sin sombra:
+// se les dice que están en mosaico
+window-rule {
+    tiled-state true
+}
+// Las ventanas, también más deprisa (en config.kdl, 0.8)
+animations {
+    slowdown 0.5
+}
+layout {
     gaps 0
 }
 ` : "") + `

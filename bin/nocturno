@@ -405,7 +405,7 @@ def css_del_tema():
     c = colores_del_tema()
     ajustes = leer_json(ESTADO / "ajustes.json")
     fuente = ajustes.get("fuente") or "Noto Sans"
-    recto = bool(ajustes.get("recto"))
+    recto = ajustes.get("barra") == "minimalista"  # como Ajustes.recto en la barra
     radio = 0 if recto else int(ajustes.get("radio", 10))
 
     def esquina(n):  # la misma cuenta que Tema.esquina() de la barra

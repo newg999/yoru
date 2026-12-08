@@ -516,7 +516,7 @@ PanelWindow {
                     anchors.verticalCenter: parent.verticalCenter
                     width: puestoFila.width + 16
                     height: 20
-                    radius: 10
+                    radius: Tema.pildora(10)
                     color: Tema.claro(0.16)
                     border.width: 1
                     border.color: Tema.claro(0.35)
@@ -566,7 +566,7 @@ PanelWindow {
                                     anchors.verticalCenter: parent.verticalCenter
                                     width: Math.max(22, letraTecla.implicitWidth + 12)
                                     height: 22
-                                    radius: 6
+                                    radius: Tema.pildora(6)
                                     color: Tema.claro(0.1)
                                     border.width: 1
                                     border.color: Tema.claro(0.22)
@@ -648,7 +648,7 @@ PanelWindow {
                             || (modelData.id === "borrar" && botonRaton.containsMouse)
                         width: filaBoton.width + 30
                         height: 36
-                        radius: 18
+                        radius: Tema.pildora(18)
                         color: peligro ? Tema.rojo : botonRaton.containsMouse ? Tema.claro(0.2) : Tema.sombra(0.45)
                         border.width: 1
                         border.color: peligro ? Tema.rojo : botonRaton.containsMouse ? Tema.claro(0.4) : Tema.claro(0.15)

@@ -114,7 +114,8 @@ Scope {
         texto: String(Tema.texto), gris: String(Tema.gris), blanco: String(Tema.blanco),
         fondo: String(Tema.oscuro), rojo: String(Tema.rojo),
         // La Nerd Font está en tu ~/.local: allí, su versión del sistema
-        fuente: Tema.fuente === "JetBrainsMono Nerd Font" ? "JetBrains Mono" : Tema.fuente
+        fuente: Tema.fuente === "JetBrainsMono Nerd Font" ? "JetBrains Mono" : Tema.fuente,
+        recto: Ajustes.recto
     })
     onEstiloInicioChanged: guardarEstilo.restart()
     Timer {
@@ -215,6 +216,7 @@ Scope {
         id: cerradura
         anchors.fill: parent
         animar: Ajustes.animaciones
+        recto: Ajustes.recto
         fondo: "file://" + Quickshell.env("HOME") + "/.cache/fondo-bloqueo-borroso.jpg"
         // En reposo solo la hora: la contraseña sale al escribir
         soloAlEscribir: true

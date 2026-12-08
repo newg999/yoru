@@ -108,7 +108,7 @@ Item {
             Rectangle {
                 anchors { right: parent.right; verticalCenter: parent.verticalCenter }
                 height: 22
-                radius: 11
+                radius: Tema.pildora(11)
                 width: enchufe.implicitWidth + 16
                 color: panel.enchufada ? panel.tinte(0.18) : Tema.caja
                 border.width: 1

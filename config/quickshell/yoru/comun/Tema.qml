@@ -143,19 +143,28 @@ Singleton {
     // rectas, como ella (los círculos no: no son esquinas).
     // Uso:  radius: Tema.esquina(12)
     function esquina(n) { return Ajustes.recto ? 0 : Math.round(n * (Ajustes.radio + 4) / 14); }
+    // Píldoras (fichas, buscadores, botones alargados) y lo que no sigue al
+    // regulador «Esquinas»: n tal cual; con la minimalista, también rectas.
+    // Uso:  radius: Tema.pildora(height / 2)
+    function pildora(n) { return Ajustes.recto ? 0 : n; }
 
     // ----------------------------------------------------------- Animaciones
-    readonly property int rapida: Ajustes.animaciones ? 120 : 0
-    readonly property int normal: Ajustes.animaciones ? 220 : 0
+    // A qué ritmo va todo: 0 = sin animaciones; con la minimalista y la de
+    // Windows, un 40 % más deprisa (sin rebotes ni adornos, parecía lento)
+    readonly property real ritmo: !Ajustes.animaciones ? 0 : Ajustes.minimalista || Ajustes.windows ? 0.6 : 1
+    // Lo que tarda en irse un panel cuando va a salir otro en su sitio
+    readonly property int relevo: ms(120)
+    readonly property int rapida: ms(120)
+    readonly property int normal: ms(220)
     // Lo que cambia al pasar el ratón: casi al momento, que no parezca que
     // el ratón va con retraso (con más, a 240 Hz se nota que va detrás)
     readonly property int hover: Ajustes.animaciones ? 70 : 0
     // Crecer con un muelle al pasar el ratón (fichas, iconos de las islas,
     // botones de los paneles): corto, que el rebote no se note como retraso
-    readonly property int muelle: Ajustes.animaciones ? 120 : 0
+    readonly property int muelle: ms(120)
     // Con rebote (Easing.OutBack), como el dock: lo que crece, se abre o se
     // pulsa se pasa un poco y vuelve
-    readonly property int rebote: Ajustes.animaciones ? 420 : 0
-    // Otra duración cualquiera, que también se quita sin animaciones
-    function ms(n) { return Ajustes.animaciones ? n : 0; }
+    readonly property int rebote: ms(420)
+    // Otra duración cualquiera, al mismo ritmo (y 0 sin animaciones)
+    function ms(n) { return Math.round(n * ritmo); }
 }

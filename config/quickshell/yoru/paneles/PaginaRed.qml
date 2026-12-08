@@ -484,7 +484,7 @@ Item {
                         visible: tecla.modelData.lista !== ""
                         x: parent.width - width - 7
                         y: parent.height - height - 8
-                        width: 18; height: 18; radius: 6
+                        width: 18; height: 18; radius: Tema.pildora(6)
                         color: "transparent"
                         scale: flechaRaton.pressed ? 0.88 : flechaRaton.containsMouse ? 1.1 : 1
                         Behavior on scale { NumberAnimation { duration: Tema.muelle; easing.type: Easing.OutBack } }
