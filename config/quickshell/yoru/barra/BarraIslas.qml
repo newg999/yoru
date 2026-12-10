@@ -60,7 +60,7 @@ PanelWindow {
     // (se reasigna entera para que avise: Avisos.qml la sigue con un binding)
     Component.onCompleted: Paneles.islas = Object.assign({}, Paneles.islas, {[modelData.name]: {
         // (el tiempo va dentro de la isla de la hora)
-        botones, musica, clima: centro, centro, notificaciones, novedades, discos, bandeja,
+        musica, clima: centro, centro, notificaciones, novedades, discos, bandeja,
         red: islaEstado, bt: islaEstado, sonido: islaEstado, bateria: islaEstado, control: islaEstado,
         // (estado: la de la derecha; la usan otras páginas como reserva)
         estado: islaEstado
@@ -76,7 +76,6 @@ PanelWindow {
     Region { id: todo; item: franja }
     Region {
         id: islas
-        Region { item: botones; radius: Tema.radioIsla }
         Region { item: escritorios; radius: Tema.radioIsla }
         Region { item: musica; radius: Tema.radioIsla }
         Region { item: centro; radius: Tema.radioIsla }
@@ -138,23 +137,6 @@ PanelWindow {
         Row {
             id: izquierda
             spacing: Tema.separacion
-
-            // Ajustes y buscar
-            Isla {
-                id: botones
-                relleno: 4
-                espacio: 4
-                Ficha {
-                    icono: "󰒓"
-                    activa: Paneles.esta("ajustes", barra.modelData)
-                    onClic: Paneles.alternar("ajustes", barra.modelData, "")
-                }
-                Ficha {
-                    icono: "󰍉"
-                    activa: Paneles.esta("lanzador", barra.modelData)
-                    onClic: Paneles.alternar("lanzador", barra.modelData, "")
-                }
-            }
 
             // Escritorios: los de siempre (la píldora del activo y puntitos)
             Escritorios {

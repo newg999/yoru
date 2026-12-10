@@ -1,8 +1,8 @@
 // ============================================================================
 //  Lanzador de apps — sale por la izquierda, bajo el botón 󰀻 de la barra.
 //  Con Mod+Space (sección "medio") sale en mitad de la pantalla, más ancho
-//  y con las apps en dos columnas. Con la barra de píldoras (islas arriba o
-//  minimalista), no: sale siempre arriba a la izquierda, bajo su ficha 󰍉.
+//  y con las apps en dos columnas. Con la barra de islas (o minimalista),
+//  que ya no tiene ficha 󰍉, sale siempre así, en mitad.
 //  Con la de Windows es su Inicio, como el de Windows 11: sube sobre 夜
 //  pegado a la barra, como los demás paneles,
 //  con el buscador arriba, las apps ancladas (las fijadas en la barra y las
@@ -37,7 +37,7 @@ Panel {
     readonly property bool portada: windows && !todas && busqueda.text.trim() === ""
 
     // (con la barra de Windows, Mod+Space también lo abre sobre 夜)
-    readonly property bool medio: Paneles.seccion === "medio" && !Ajustes.conPildoras && !Ajustes.windows
+    readonly property bool medio: (Paneles.seccion === "medio" || Ajustes.conPildoras) && !Ajustes.windows
     readonly property int columnas: medio ? 2 : 1
 
     // Qué sale y cómo se abre: comun/Apps.qml

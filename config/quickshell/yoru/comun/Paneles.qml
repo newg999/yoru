@@ -74,7 +74,7 @@ Singleton {
                 // centro de control)
                 : ({red: i.red, bt: i.bt, sonido: i.sonido}[enSeccion]?.visible ? {red: i.red, bt: i.bt, sonido: i.sonido}[enSeccion] : null)
                     ?? i.control ?? i.estado)
-            : {lanzador: i.botones, bateria: i.bateria ?? i.estado, discos: i.discos,
+            : {bateria: i.bateria ?? i.estado, discos: i.discos,
                notificaciones: i.notificaciones, portapapeles: i.notificaciones, apagado: i.notificaciones,
                // (la bandeja va en su propia isla, a la izquierda)
                mega: i.bandeja ?? i.estado, bandeja: i.bandeja ?? i.estado}[nombre];
