@@ -28,8 +28,8 @@ Escritorio minimalista para **Fedora** basado en **[Niri](https://github.com/nir
 | Arranque | `plymouth` (el 夜 de pincel con su sello y tres puntos que laten) · tema de `grub` a juego | `system/plymouth/` · `system/grub/` · `system/arranque/generar.py` |
 | Archivos | el predeterminado (`Mod+E`, `archivos.sh`) | — |
 | Navegador | `brave-browser` | — |
-| Visor de PDF | `okular` | `config/kdeglobals` (sus colores oscuros) |
-| Documentos | PdfCraft, WordCraft, DeckCraft y GridCraft de [ArtCraft](https://github.com/storytold) (con su Launcher, que las actualiza), predeterminadas para PDF, Word, PowerPoint y Excel | `artcraft.txt` · `install.sh` → `apps_predeterminadas` |
+| Visor de PDF | `okular` (predeterminado para PDF) | `config/kdeglobals` (sus colores oscuros) · `install.sh` → `apps_predeterminadas` |
+| Documentos | OnlyOffice (Flathub), predeterminado para Word, PowerPoint y Excel · DeckCraft de [ArtCraft](https://github.com/storytold) (con su Launcher, que lo actualiza) para sus `.deckcraft` | `artcraft.txt` · `install.sh` → `apps_predeterminadas` |
 | Tema de las apps | `adw-gtk3-dark` (GTK3) · modo oscuro (GTK4) | `install.sh` → `ajustes_gtk` |
 | Tema de las apps Qt | Breeze Dark (`plasma-integration`) | `config/kdeglobals` · `system/environment.d/yoru.conf` |
 
@@ -175,7 +175,7 @@ Solo se copia el sistema (`/`), no `/home`: tus archivos y tu configuración no 
 | Monitores y escala | Ajustes › Pantallas (`Mod+Alt+T`): arrástralas para colocarlas, y elige resolución y escala. Se guarda en `config/niri/local.kdl` (no se sube a git); lo que escribas a mano fuera de su bloque se respeta |
 | Pantalla de inicio de sesión | `system/greetd/config.toml` (se copia a `/etc`, vuelve a ejecutar `./install.sh`) |
 | Paquetes que se instalan | `packages.txt` |
-| Apps de ArtCraft que se instalan (PdfCraft, WordCraft, DeckCraft, GridCraft…) | `artcraft.txt` |
+| Apps de ArtCraft que se instalan (Launcher, DeckCraft…) | `artcraft.txt` |
 | Qué sale en la barra y en qué orden | `config/quickshell/yoru/barra/Barra.qml` |
 | Fuente y medidas de la barra y los paneles | `config/quickshell/yoru/comun/Tema.qml` |
 | Centro de control (wifi, bluetooth, audio, brillo y perfil de energía) | `config/quickshell/yoru/paneles/CentroControl.qml` |

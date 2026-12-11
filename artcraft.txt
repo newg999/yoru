@@ -12,7 +12,8 @@
 # ============================================================================
 
 craft-launcher     # ArtCraft Launcher: instala más y avisa de actualizaciones
-pdfcraft           # PDF (como Acrobat)
 deckcraft          # sus propias presentaciones (.deckcraft)
+# PDF: Okular (packages.txt). PdfCraft se quitó el 2026-12-11: no veía las
+# impresoras (busca con lpstat, que no está dentro de su Flatpak)
 # Documentos, hojas de cálculo y presentaciones de Office: OnlyOffice
 # (Flathub, install.sh → apps_predeterminadas). Antes wordcraft y gridcraft

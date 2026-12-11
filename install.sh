@@ -991,10 +991,10 @@ PY
     ok "Elisa: biblioteca solo en $musica, sin repasarla al arrancar"
 }
 
-# Apps para abrir documentos. Los PDF con PdfCraft (de ArtCraft, lo instala
-# apps_artcraft; si no está, Okular). Documentos, hojas de cálculo y
-# presentaciones de Office, con OnlyOffice (Flathub). Los .txt, .md y .html
-# van a un editor de texto o al navegador
+# Apps para abrir documentos. Los PDF con Okular (paquete del sistema: ve las
+# impresoras de CUPS; PdfCraft se quitó porque desde su Flatpak no las veía).
+# Documentos, hojas de cálculo y presentaciones de Office, con OnlyOffice
+# (Flathub). Los .txt, .md y .html van a un editor de texto o al navegador
 apps_predeterminadas() {
     local apps="$HOME/.local/share/flatpak/exports/share/applications"
     _app() {   # _app <id de flatpak> <nombre> <tipos...>
@@ -1002,8 +1002,9 @@ apps_predeterminadas() {
         [[ -f "$apps/$id.desktop" ]] || return 1
         xdg-mime default "$id.desktop" "$@" 2>/dev/null && ok "$nombre"
     }
-    _app ai.storyteller.pdfcraft "PDF → PdfCraft" application/pdf \
-        || { xdg-mime default org.kde.okular.desktop application/pdf 2>/dev/null && ok "PDF → Okular"; }
+    [[ -f /usr/share/applications/org.kde.okular.desktop ]] \
+        && xdg-mime default org.kde.okular.desktop application/pdf 2>/dev/null \
+        && ok "PDF → Okular"
     # Documentos y hojas de cálculo → OnlyOffice (de Flathub; antes WordCraft
     # y GridCraft)
     [[ -f "$apps/org.onlyoffice.desktopeditors.desktop" ]] \
